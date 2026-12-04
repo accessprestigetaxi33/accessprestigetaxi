@@ -312,6 +312,11 @@ export const driverShellCss = `
   [style*="rgb(239, 246, 255)"], [style*="rgb(240, 253, 244)"], [style*="rgb(255, 255, 255)"] {
     background-color:#0b1118 !important;
   }
+  .drv-root .drv-avis-btn { min-height:48px; border-radius:10px; padding:0 4px; font-size:15px; font-weight:800; white-space:nowrap; color:#fff !important; border:2px solid transparent !important; }
+  .drv-root .drv-avis-ok { background:#059669 !important; border-color:#34d399 !important; }
+  .drv-root .drv-avis-no { background:#dc2626 !important; border-color:#f87171 !important; }
+  .drv-root .drv-avis-date { background:#0369a1 !important; border-color:#7dd3fc !important; }
+  .drv-root .drv-avis-btn.is-on { box-shadow:0 0 0 3px #f6f0e5; }
   .drv-root input, .drv-root select, .drv-root textarea {
     background:#050a10 !important; color:#f6f0e5 !important;
     border:1px solid rgba(201,155,74,.45) !important; border-radius:10px !important;

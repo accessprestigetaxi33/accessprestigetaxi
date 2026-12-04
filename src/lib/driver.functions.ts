@@ -263,17 +263,19 @@ export const driverRides = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<{ driver: DriverIdentity; drivers: DriverIdentity[]; rides: DriverRide[] }> => {
     const driver = await resolveDriver(data.token, data.as);
     const db = await admin();
-    const since = new Date(Date.now() - 7 * 864e5).toISOString();
-    const [{ data: rows, error }, { data: accounts }] = await Promise.all([
+    // 180 jours d'historique : la liste « Appels » doit montrer aussi les clients passés.
+    const since = new Date(Date.now() - 180 * 864e5).toISOString();
+    const [{ data: rawRows, error }, { data: accounts }] = await Promise.all([
       db
         .from("reservations")
         .select(RIDE_COLS)
         .gte("pickup_datetime", since)
-        .order("pickup_datetime", { ascending: true })
-        .limit(100),
+        .order("pickup_datetime", { ascending: false })
+        .limit(300),
       db.from("driver_accounts").select("slug, name").eq("active", true).neq("slug", "admin").order("slug"),
     ]);
     if (error) throw new Error("list_failed");
+    const rows = [...(rawRows ?? [])].reverse();
     return {
       driver,
       drivers: ((accounts ?? []) as DriverIdentity[]).map((a) => ({

@@ -491,26 +491,40 @@ export function AvisTab({ token }: { token: string }) {
               <strong>
                 {a.author_name} · {"★".repeat(a.note)}
               </strong>
-              <span className="opacity-80">{label[a.status] ?? a.status}</span>
+              <span
+                className="rounded-full px-3 py-1 text-sm font-bold text-white"
+                style={{ background: a.status === "approved" ? "#059669" : a.status === "pending" ? "#d97706" : "#dc2626" }}
+              >
+                {label[a.status] ?? a.status}
+              </span>
             </div>
             <div className="opacity-70">{new Date(a.created_at).toLocaleDateString("fr-FR")}</div>
             {a.commentaire ? <p className="mt-1 opacity-90">{a.commentaire}</p> : null}
-            <div className="mt-2 flex flex-wrap gap-2">
-              <Button variant="default" disabled={a.status === "approved"} onClick={() => setStatus.mutate({ id: a.id, status: "approved" })}>
-                Accepter
-              </Button>
-              <Button variant="destructive" disabled={a.status === "refused"} onClick={() => setStatus.mutate({ id: a.id, status: "refused" })}>
-                Refuser
-              </Button>
-              <Button
-                variant="outline"
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => setStatus.mutate({ id: a.id, status: "approved" })}
+                className={`drv-avis-btn drv-avis-ok${a.status === "approved" ? " is-on" : ""}`}
+              >
+                ✓ Accepter
+              </button>
+              <button
+                type="button"
+                onClick={() => setStatus.mutate({ id: a.id, status: "refused" })}
+                className={`drv-avis-btn drv-avis-no${a.status === "refused" ? " is-on" : ""}`}
+              >
+                ✕ Refuser
+              </button>
+              <button
+                type="button"
                 onClick={() => {
                   setEditing(editing === a.id ? null : a.id);
                   setDateVal(a.created_at.slice(0, 10));
                 }}
+                className="drv-avis-btn drv-avis-date"
               >
-                Modifier date
-              </Button>
+                📅 Date
+              </button>
             </div>
             {editing === a.id ? (
               <div className="mt-2 flex flex-wrap items-center gap-2">
