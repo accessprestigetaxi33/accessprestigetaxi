@@ -3,7 +3,8 @@
 ## Vérification avis et appels
 - [x] Vérifier les boutons d'avis et les appels sur écran iPhone : quatre réservations visibles, contrôles colorés de 48 px minimum
 - [x] Vérifier les tables, fonctions SQL et stockages utilisés dans la base externe : sept RPC présents et stockages privés receipts/backups présents ; référence newsletter_unsubscribes absente dans une ancienne fonction newsletter sans appel dans le site (non modifiée)
-- [ ] Retrouver l'avis manquant — nom de dépôt demandé à l'utilisateur
+- [x] Rechercher l'avis de Nadege Naud envoyé jeudi : aucun avis ni réservation à ce nom dans la base externe ; ancienne base indisponible ; envois publics réels vérifiés dans l'aperçu et en production (201, arrivée en attente), puis deux avis techniques classés refusés
+- [ ] Rétablir l'avis de Nadege Naud — en attente d'un nouvel envoi depuis l'appareil utilisé jeudi ou du texte et de la note fournis par l'utilisateur
 - [x] Tester l'envoi, la modération et l'affichage public d'un avis technique : envoi, acceptation, lecture publique, modification de date, refus et absence publique confirmés ; avis de test conservé refusé
 
 ## Terminé
