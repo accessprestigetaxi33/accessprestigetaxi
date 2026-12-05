@@ -2,6 +2,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { detaillerPrix } from "@/lib/tarif";
+import { driverHistoryStart } from "@/lib/driver-history";
 
 const TokenSchema = z.object({
   token: z.string().trim().min(6).max(120),
@@ -264,7 +265,7 @@ export const driverRides = createServerFn({ method: "POST" })
     const driver = await resolveDriver(data.token, data.as);
     const db = await admin();
     // 180 jours d'historique : la liste « Appels » doit montrer aussi les clients passés.
-    const since = new Date(Date.now() - 180 * 864e5).toISOString();
+    const since = driverHistoryStart();
     const [{ data: rawRows, error }, { data: accounts }] = await Promise.all([
       db
         .from("reservations")

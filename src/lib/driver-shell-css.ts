@@ -312,11 +312,15 @@ export const driverShellCss = `
   [style*="rgb(239, 246, 255)"], [style*="rgb(240, 253, 244)"], [style*="rgb(255, 255, 255)"] {
     background-color:#0b1118 !important;
   }
-  .drv-root .drv-avis-btn { min-height:48px; border-radius:10px; padding:0 4px; font-size:15px; font-weight:800; white-space:nowrap; color:#fff !important; border:2px solid transparent !important; }
-  .drv-root .drv-avis-ok { background:#059669 !important; border-color:#34d399 !important; }
-  .drv-root .drv-avis-no { background:#dc2626 !important; border-color:#f87171 !important; }
-  .drv-root .drv-avis-date { background:#0369a1 !important; border-color:#7dd3fc !important; }
-  .drv-root .drv-avis-btn.is-on { box-shadow:0 0 0 3px #f6f0e5; }
+  .drv-root .drv-avis-btn { min-height:48px; height:auto; border-radius:8px; padding:8px 4px; font-size:15px; font-weight:800; white-space:normal; color:var(--driver-review-foreground) !important; border:2px solid transparent !important; }
+  .drv-root .drv-avis-ok { background:var(--driver-review-accept) !important; border-color:var(--driver-review-accept-border) !important; }
+  .drv-root .drv-avis-no { background:var(--driver-review-refuse) !important; border-color:var(--driver-review-refuse-border) !important; }
+  .drv-root .drv-avis-date { background:var(--driver-review-date) !important; border-color:var(--driver-review-date-border) !important; }
+  .drv-root .drv-avis-btn.is-on { box-shadow:0 0 0 3px var(--driver-review-selection); }
+  .drv-root .drv-avis-status { border-radius:8px; padding:4px 10px; font-size:14px; font-weight:700; color:var(--driver-review-foreground); }
+  .drv-root .drv-avis-status.approved { background:var(--driver-review-accept); }
+  .drv-root .drv-avis-status.pending { background:var(--driver-review-pending); }
+  .drv-root .drv-avis-status.refused, .drv-root .drv-avis-status.rejected { background:var(--driver-review-refuse); }
   .drv-root input, .drv-root select, .drv-root textarea {
     background:#050a10 !important; color:#f6f0e5 !important;
     border:1px solid rgba(201,155,74,.45) !important; border-radius:10px !important;

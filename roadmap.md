@@ -1,5 +1,11 @@
 # Feuille de route — Espace chauffeur
 
+## Vérification avis et appels
+- [x] Vérifier les boutons d'avis et les appels sur écran iPhone : quatre réservations visibles, contrôles colorés de 48 px minimum
+- [x] Vérifier les tables, fonctions SQL et stockages utilisés dans la base externe : sept RPC présents et stockages privés receipts/backups présents ; référence newsletter_unsubscribes absente dans une ancienne fonction newsletter sans appel dans le site (non modifiée)
+- [ ] Retrouver l'avis manquant — nom de dépôt demandé à l'utilisateur
+- [x] Tester l'envoi, la modération et l'affichage public d'un avis technique : envoi, acceptation, lecture publique, modification de date, refus et absence publique confirmés ; avis de test conservé refusé
+
 ## Terminé
 - [x] Port complet de l'espace chauffeur Nova Taxi Prestige (7 onglets, même ordre) sur la base externe
 - [x] Base externe : tables chauffeur + colonnes reservations + verify_driver_password + buckets receipts/backups

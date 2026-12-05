@@ -458,9 +458,11 @@ export function ClientsTab({ token }: { token: string }) {
 
 export function AvisTab({ token }: { token: string }) {
   const qc = useQueryClient();
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["driver-avis", token],
     queryFn: () => driverAvisList({ data: { as: getProfile(), token } }),
+    refetchInterval: 15_000,
+    refetchOnWindowFocus: "always",
   });
   useReservationsRealtime({
     queryKeys: [["driver-avis", token]],
@@ -472,10 +474,12 @@ export function AvisTab({ token }: { token: string }) {
     mutationFn: (v: { id: string; status: "approved" | "refused" | "pending" }) =>
       driverAvisSetStatus({ data: { as: getProfile(), token, ...v } }),
     onSuccess: invalidate,
+    onError: () => toast.error("L'avis n'a pas pu être modifié. Réessayez."),
   });
   const setDate = useMutation({
     mutationFn: (v: { id: string; date: string }) => driverAvisSetDate({ data: { as: getProfile(), token, ...v } }),
     onSuccess: invalidate,
+    onError: () => toast.error("La date n'a pas pu être enregistrée. Réessayez."),
   });
   const [editing, setEditing] = useState<string | null>(null);
   const [dateVal, setDateVal] = useState("");
@@ -484,6 +488,8 @@ export function AvisTab({ token }: { token: string }) {
   return (
     <Card title={`Avis (${list.length})`}>
       {isLoading ? <p>Chargement…</p> : null}
+      {isError ? <p role="alert">Impossible de charger les avis pour le moment.</p> : null}
+      <Button variant="outline" className="mb-4" onClick={() => void refetch()}>Actualiser</Button>
       <ul className="grid gap-3" style={{ fontSize: 16 }}>
         {list.map((a) => (
           <li key={a.id} className="rounded-lg border border-white/10 p-3">
@@ -491,40 +497,41 @@ export function AvisTab({ token }: { token: string }) {
               <strong>
                 {a.author_name} · {"★".repeat(a.note)}
               </strong>
-              <span
-                className="rounded-full px-3 py-1 text-sm font-bold text-white"
-                style={{ background: a.status === "approved" ? "#059669" : a.status === "pending" ? "#d97706" : "#dc2626" }}
-              >
+              <span className={`drv-avis-status ${a.status}`}>
                 {label[a.status] ?? a.status}
               </span>
             </div>
             <div className="opacity-70">{new Date(a.created_at).toLocaleDateString("fr-FR")}</div>
             {a.commentaire ? <p className="mt-1 opacity-90">{a.commentaire}</p> : null}
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              <button
+            <div className="mt-3 grid grid-cols-2 gap-2 min-[360px]:grid-cols-3">
+              <Button
                 type="button"
+                disabled={setStatus.isPending}
+                aria-pressed={a.status === "approved"}
                 onClick={() => setStatus.mutate({ id: a.id, status: "approved" })}
                 className={`drv-avis-btn drv-avis-ok${a.status === "approved" ? " is-on" : ""}`}
               >
                 ✓ Accepter
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                disabled={setStatus.isPending}
+                aria-pressed={a.status === "refused"}
                 onClick={() => setStatus.mutate({ id: a.id, status: "refused" })}
                 className={`drv-avis-btn drv-avis-no${a.status === "refused" ? " is-on" : ""}`}
               >
                 ✕ Refuser
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => {
                   setEditing(editing === a.id ? null : a.id);
                   setDateVal(a.created_at.slice(0, 10));
                 }}
-                className="drv-avis-btn drv-avis-date"
+                className="drv-avis-btn drv-avis-date col-span-2 min-[360px]:col-span-1"
               >
                 📅 Date
-              </button>
+              </Button>
             </div>
             {editing === a.id ? (
               <div className="mt-2 flex flex-wrap items-center gap-2">

@@ -63,6 +63,15 @@
   --gradient-dark: linear-gradient(180deg, oklch(0.88 0.015 85), oklch(0.82 0.015 85));
   --shadow-gold: 0 10px 40px -10px oklch(0.62 0.12 75 / 0.35);
   --shadow-elegant: 0 20px 60px -20px oklch(0.2 0.02 60 / 0.15);
+  --driver-review-accept: #047857;
+  --driver-review-accept-border: #34d399;
+  --driver-review-refuse: #b91c1c;
+  --driver-review-refuse-border: #f87171;
+  --driver-review-date: #075985;
+  --driver-review-date-border: #7dd3fc;
+  --driver-review-pending: #92400e;
+  --driver-review-foreground: #ffffff;
+  --driver-review-selection: #f6f0e5;
 }
 
 /* ===== BEIGE FONCÉ (mode nuit optionnel) ===== */

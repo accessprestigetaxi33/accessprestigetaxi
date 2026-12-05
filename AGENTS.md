@@ -15,3 +15,6 @@
 - Les modules chauffeur Nova utilisent @/lib/nova-supabase.server (service role) et @/lib/nova-supabase (navigateur) — jamais les clients Lovable Cloud.
 - Types de la base EXTERNE : src/integrations/supabase/types-external.ts (généré depuis la base externe, exporte Database). nova-supabase.ts, nova-supabase.server.ts l'importent — JAMAIS types.ts, qui est régénéré depuis Lovable Cloud et écrase toute addition manuelle.
 - Ne pas modifier la config notifications push (usePushNotifications, push.server.ts, firebase.ts) sans demande explicite.
+
+## Driver history
+- Keep the call-list history cutoff in the browser-safe driver-history helper with a regression test, so older client calls do not disappear when the upcoming-rides query changes.
