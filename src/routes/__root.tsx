@@ -96,15 +96,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         {
           name: "description",
           content:
-            "Taxi basé en Charente-Maritime, à Marennes-Hiers-Brouage et Ciré-d'Aunis : BMW iX1 et Audi Q6 e-tron électriques 5 places, van Mercedes 8 places, transport sanitaire et toutes distances.",
+            "Taxi basé en Charente-Maritime, à Marennes-Hiers-Brouage et Ciré-d'Aunis : BMW iX1 et Audi Q6 e-tron 100 % électriques, jusqu'à 4 passagers, transport sanitaire et toutes distances.",
         },
         { name: "author", content: "Access Prestige Taxi" },
         { name: "google-site-verification", content: "Frgz5GIuRTvkgvIxzuUiKebiXzrFSsALSRZTnGckmDA" },
         { property: "og:site_name", content: "Access Prestige Taxi" },
-        { property: "og:title", content: "Access Taxi PBR — taxi basé en Charente-Maritime, à Marennes-Hiers-Brouage et Ciré-d'Aunis" },
+        {
+          property: "og:title",
+          content: "Access Taxi PBR — taxi basé en Charente-Maritime, à Marennes-Hiers-Brouage et Ciré-d'Aunis",
+        },
         {
           property: "og:description",
-          content: "L'excellence à chaque trajet — taxi 100 % électrique basé en Charente-Maritime, à Marennes-Hiers-Brouage et Ciré-d'Aunis.",
+          content:
+            "L'excellence à chaque trajet — taxi 100 % électrique basé en Charente-Maritime, à Marennes-Hiers-Brouage et Ciré-d'Aunis.",
         },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -200,8 +204,7 @@ function RootComponent() {
   // Firebase (SDK + Service Worker FCM) et le contrôleur PWA ne servent qu'aux
   // notifications push de l'espace chauffeur / client. Les monter sur le site
   // public (homepage, pages contenu) ralentit le premier chargement pour rien.
-  const needsPush =
-    pathname.startsWith("/driver") || pathname.startsWith("/client") || pathname.startsWith("/suivi");
+  const needsPush = pathname.startsWith("/driver") || pathname.startsWith("/client") || pathname.startsWith("/suivi");
 
   return (
     <QueryClientProvider client={queryClient}>
