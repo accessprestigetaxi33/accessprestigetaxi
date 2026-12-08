@@ -31,8 +31,8 @@ const QuoteSchema = z.object({
   arrivee: z.string().trim().max(300).default(""),
   arrivee_coord: Coord,
   pickup_datetime: z.string().min(10).max(40),
-  passagers: z.number().int().min(1).max(8).default(1),
-  bagages: z.number().int().min(0).max(12).default(0),
+  passagers: z.number().int().min(1).max(4).default(1),
+  bagages: z.number().int().min(0).max(4).default(0),
 });
 
 export type QuoteResponse =
@@ -51,7 +51,7 @@ export type QuoteResponse =
         prixNuit: number;
         regime: "jour" | "nuit" | "mixte";
       };
-      vehicule: "berline" | "van";
+      vehicule: "berline";
     }
   | { ok: false; error: string };
 
@@ -107,8 +107,8 @@ const BookSchema = QuoteSchema.extend({
   /** Modèle choisi explicitement par le client sur la carte véhicule (BookingStudio).
    * Optionnel/nullable pour rester compatible avec d'anciens clients qui
    * n'enverraient pas ce champ. Le tarif n'en dépend pas (identique pour bmw
-   * et q6) ; seul "van" peut faire basculer `service_type` — voir plus bas. */
-  vehicule_prefere: z.enum(["bmw", "q6", "van"]).nullable().optional(),
+   * et q6). Plus de van : une ancienne valeur "van" est ignorée (null). */
+  vehicule_prefere: z.enum(["bmw", "q6"]).nullable().optional().catch(null),
   /** Clé d'idempotence générée par le client (anti double-clic). */
   client_request_id: z.string().trim().min(8).max(80).nullable().optional(),
 });
@@ -172,15 +172,9 @@ export const bookRide = createServerFn({ method: "POST" })
     const email = data.email || null;
     // Libellé lisible du modèle souhaité, pour le chauffeur et l'admin — le
     // véhicule précis (BMW iX1 / Audi Q6 e-tron) n'existe pas comme colonne
-    // dédiée ; seul le van a un impact sur `service_type` (voir ci-dessous).
+    // dédiée.
     const vehiculeLabel =
-      data.vehicule_prefere === "van"
-        ? "Van"
-        : data.vehicule_prefere === "bmw"
-          ? "BMW iX1"
-          : data.vehicule_prefere === "q6"
-            ? "Audi Q6 e-tron"
-            : null;
+      data.vehicule_prefere === "bmw" ? "BMW iX1" : data.vehicule_prefere === "q6" ? "Audi Q6 e-tron" : null;
     const message =
       [
         vehiculeLabel ? `Véhicule souhaité : ${vehiculeLabel}` : null,
@@ -189,12 +183,8 @@ export const bookRide = createServerFn({ method: "POST" })
       ]
         .filter(Boolean)
         .join(" — ") || null;
-    // `service_type` ne connaît que "van" / "standard" (valeur déjà lue
-    // ailleurs, ex. tableau chauffeur) : on le bascule sur "van" si le calcul
-    // serveur l'impose (>5 passagers) OU si le client l'a demandé explicitement,
-    // même pour un trajet qui tiendrait en berline (confort). On ne touche pas
-    // au tarif calculé par `computeQuote`, qui reste basé sur le trajet réel.
-    const serviceType = q.vehicule === "van" || data.vehicule_prefere === "van" ? "van" : "standard";
+    // Flotte sans van : toutes les courses sont en "standard".
+    const serviceType = "standard";
 
     const insertPayload = {
       nom: data.nom,
@@ -231,11 +221,7 @@ export const bookRide = createServerFn({ method: "POST" })
     let inserted: { id: string; suivi_id: string | null } | null = null;
     let error: any = null;
     for (let attempt = 0; attempt < 3; attempt++) {
-      const res = await supabaseAdmin
-        .from("reservations")
-        .insert(insertPayload)
-        .select("id, suivi_id")
-        .single();
+      const res = await supabaseAdmin.from("reservations").insert(insertPayload).select("id, suivi_id").single();
       inserted = (res.data as any) ?? null;
       error = res.error;
       if (inserted && !error) break;
@@ -278,7 +264,7 @@ export const bookRide = createServerFn({ method: "POST" })
                 pickup_datetime: data.pickup_datetime,
                 passagers: data.passagers,
                 bagages: data.bagages,
-                vehicule: vehiculeLabel ?? (serviceType === "van" ? "Van" : undefined),
+                vehicule: vehiculeLabel ?? undefined,
                 admin_url: "https://accessprestigetaxi.fr/driver",
               },
             }),
@@ -365,7 +351,7 @@ export const bookRide = createServerFn({ method: "POST" })
               pickup_datetime: data.pickup_datetime,
               passagers: data.passagers,
               bagages: data.bagages,
-              vehicule: vehiculeLabel ?? (serviceType === "van" ? "Van" : undefined),
+              vehicule: vehiculeLabel ?? undefined,
               admin_url: "https://accessprestigetaxi.fr/driver",
             },
           });
