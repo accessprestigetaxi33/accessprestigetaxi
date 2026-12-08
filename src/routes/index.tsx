@@ -39,7 +39,6 @@ import heroLogoGold from "@/assets/logo-access-taxi-premium.png";
 
 import photoQ6Real from "@/assets/apt-q6-real.png";
 import photoBmwReal from "@/assets/apt-bmw-real.png";
-import photoVanReal from "@/assets/apt-van-real.png";
 import medicalService from "@/assets/medical-service-reference.png";
 import prestigeService from "@/assets/prestige-service-reference.png";
 import reviewPhone from "@/assets/review-phone.webp";
@@ -84,7 +83,6 @@ const ENGAGEMENTS_FR = [
       "Accueil personnalisé : vol ou train suivi en temps réel, votre chauffeur ajuste l'heure de prise en charge, pancarte à votre nom.",
       "Déplacements professionnels et privés : ponctualité et discrétion.",
       "Mise à disposition avec chauffeur à partir d'une demi-journée.",
-      "Transport de groupe, toutes distances.",
     ],
   },
 ] as const;
@@ -110,7 +108,6 @@ const ENGAGEMENTS_EN = [
       "Personalised welcome: flight or train tracked in real time, your driver adjusts pickup time, name board on arrival.",
       "Business and private travel: punctuality and discretion.",
       "Chauffeur service from half a day.",
-      "Group transport, all distances.",
     ],
   },
 ] as const;
@@ -171,17 +168,6 @@ const COPY = {
           "SUV 100 % électrique, silencieux et sans émissions, idéal pour vos trajets en ville comme sur route.",
           "5 places confortables, climatisation, sièges en cuir et espace bagages adapté aux valises.",
           "Parfait pour les transferts gare, aéroport et rendez-vous professionnels à Marennes-Hiers-Brouage et Ciré-d'Aunis.",
-        ],
-      },
-      {
-        title: "Mercedes V-Class",
-        subtitle: "8 places · transport de groupe",
-        img: photoVanReal,
-        alt: "Mercedes V-Class 8 places Access Prestige Taxi",
-        details: [
-          "Van premium 8 places, la solution idéale pour les groupes, familles et transferts d'équipe.",
-          "Large espace pour les bagages, adapté aux transferts aéroport et gare pour plusieurs passagers.",
-          "Également disponible pour les mariages, événements et sorties en groupe à Marennes-Hiers-Brouage et Ciré-d'Aunis.",
         ],
       },
     ],
@@ -254,17 +240,6 @@ const COPY = {
           "A fully electric SUV, quiet and emission-free, ideal for city rides and longer journeys alike.",
           "5 comfortable seats, air conditioning, leather trim and luggage space suited to suitcases.",
           "Perfect for station transfers, airport runs and business appointments in Marennes-Hiers-Brouage and Ciré-d'Aunis.",
-        ],
-      },
-      {
-        title: "Mercedes V-Class",
-        subtitle: "8 seats · group transport",
-        img: photoVanReal,
-        alt: "Mercedes V-Class 8-seat Access Prestige Taxi",
-        details: [
-          "A premium 8-seat van, the ideal solution for groups, families and team transfers.",
-          "Generous luggage space, well suited to airport and station transfers for several passengers.",
-          "Also available for weddings, events and group outings in Marennes-Hiers-Brouage and Ciré-d'Aunis.",
         ],
       },
     ],
@@ -813,7 +788,7 @@ function Index() {
         <div className="relative mx-auto max-w-6xl">
           <img
             src={heroCars.url}
-            alt="Access' Taxi Marennes-Hiers-Brouage — Alain & Patricia, 06 03 44 48 63, Audi Q6, Mercedes Classe V et BMW iX1"
+            alt="Access' Taxi Marennes-Hiers-Brouage — Alain & Patricia, 06 03 44 48 63, Audi Q6 e-tron et BMW iX1"
             fetchPriority="high"
             loading="eager"
             width={1170}
@@ -1096,7 +1071,7 @@ function Index() {
           <p className="mx-auto mb-7 max-w-3xl text-center text-sm leading-relaxed text-white/70 sm:text-base">
             {c.fleetText}
           </p>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
             {c.vehicles.map((vehicle, i) => (
               <Reveal key={vehicle.title} delay={i * 0.05} as="div">
                 <PhotoTopCard
