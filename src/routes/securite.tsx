@@ -35,8 +35,7 @@ const COPY = {
   fr: {
     eyebrow: "Garanties",
     h1: "Sécurité & mentions légales",
-    lead:
-      "Cette page est tenue à jour par Patricia et Alain, chauffeurs d'Access Prestige Taxi. Elle décrit concrètement les garanties appliquées à chaque course, à Marennes-Hiers-Brouage et Ciré-d'Aunis.",
+    lead: "Cette page est tenue à jour par Patricia et Alain, chauffeurs d'Access Prestige Taxi. Elle décrit concrètement les garanties appliquées à chaque course, à Marennes-Hiers-Brouage et Ciré-d'Aunis.",
     pillars: [
       {
         icon: BadgeCheck,
@@ -56,7 +55,7 @@ const COPY = {
       {
         icon: Sparkles,
         t: "Véhicules 100 % électriques",
-        d: "BMW iX1 et Audi Q6 e-tron électriques 5 places, van Mercedes 8 places : aides à la conduite et habitacle nettoyé entre chaque client.",
+        d: "BMW iX1 et Audi Q6 e-tron 100 % électriques, jusqu'à 4 passagers : aides à la conduite et habitacle nettoyé entre chaque client.",
       },
     ],
     childTitle: "Enfants, mobilité réduite et animaux",
@@ -85,8 +84,7 @@ const COPY = {
   en: {
     eyebrow: "Guarantees",
     h1: "Safety & legal information",
-    lead:
-      "This page is maintained by Patricia and Alain, the two Access Prestige Taxi drivers. It sets out the guarantees applied to every ride in Marennes-Hiers-Brouage and Ciré-d'Aunis.",
+    lead: "This page is maintained by Patricia and Alain, the two Access Prestige Taxi drivers. It sets out the guarantees applied to every ride in Marennes-Hiers-Brouage and Ciré-d'Aunis.",
     pillars: [
       {
         icon: BadgeCheck,
@@ -106,7 +104,7 @@ const COPY = {
       {
         icon: Sparkles,
         t: "Fully electric fleet",
-        d: "Electric 5-seat BMW iX1 and Audi Q6 e-tron, plus an 8-seat Mercedes van: driver assistance systems and a cabin cleaned between every passenger.",
+        d: "Fully electric BMW iX1 and Audi Q6 e-tron, up to 4 passengers: driver assistance systems and a cabin cleaned between every passenger.",
       },
     ],
     childTitle: "Children, reduced mobility and pets",
