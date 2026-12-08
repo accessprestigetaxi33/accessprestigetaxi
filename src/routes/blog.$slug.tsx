@@ -18,7 +18,8 @@ const COPY = {
     practical: "En bref",
     nearby: "À découvrir aussi",
     ctaTitle: "Trajet en taxi 100 % électrique",
-    ctaText: "Nos deux chauffeurs, basés en Charente-Maritime, vous prennent en charge à Marennes-Hiers-Brouage en BMW iX1 ou Audi Q6 e-tron 5 places, ou en van Mercedes 8 places.",
+    ctaText:
+      "Nos deux chauffeurs, basés en Charente-Maritime, vous prennent en charge à Marennes-Hiers-Brouage en BMW iX1 ou Audi Q6 e-tron 100 % électriques, jusqu'à 4 passagers.",
     book: "Réserver ma course",
     bookHere: "Réserver un taxi vers",
     call: "Appeler un chauffeur",
@@ -34,7 +35,8 @@ const COPY = {
     practical: "At a glance",
     nearby: "Also worth a look",
     ctaTitle: "Ride in a fully electric taxi",
-    ctaText: "Our two drivers, based in Charente-Maritime, pick you up in Marennes-Hiers-Brouage in a 5-seat BMW iX1 or Audi Q6 e-tron, or an 8-seat Mercedes van.",
+    ctaText:
+      "Our two drivers, based in Charente-Maritime, pick you up in Marennes-Hiers-Brouage in a fully electric BMW iX1 or Audi Q6 e-tron, up to 4 passengers.",
     book: "Book a ride",
     bookHere: "Book a taxi to",
     call: "Call a driver",
@@ -173,7 +175,6 @@ function BlogArticle() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         </div>
 
-
         <div className="mx-auto mt-6 max-w-3xl px-4 sm:-mt-20 sm:px-6">
           <Link
             to="/blog"
@@ -237,7 +238,6 @@ function BlogArticle() {
             {c.bookHere} {title} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
 
-
           {/* EN BREF */}
           <dl className="mt-7 grid gap-px overflow-hidden rounded-2xl border border-[#e0b866]/25 bg-border sm:grid-cols-3">
             {entry.facts.map((f, i) => (
@@ -285,12 +285,13 @@ function BlogArticle() {
 
           {/* LIEN INTERNE — page dédiée Taxi Marennes */}
           <p className="mt-4 text-[15px] leading-relaxed text-white/70">
-            <Link to="/taxi-marennes" className="font-semibold text-primary underline underline-offset-4 hover:opacity-90">
+            <Link
+              to="/taxi-marennes"
+              className="font-semibold text-primary underline underline-offset-4 hover:opacity-90"
+            >
               {c.homeLink}
             </Link>
           </p>
-
-
 
           {/* CTA */}
           <section className="mt-10 rounded-2xl border border-[#e0b866]/25 bg-[#080b0d] p-5 sm:p-7">
