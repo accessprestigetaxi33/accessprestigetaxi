@@ -13,7 +13,7 @@ const SITE = "https://www.accessprestigetaxi.fr";
 const URL_DEVIS = `${SITE}/devis`;
 const TITLE = "Devis taxi Marennes-Hiers-Brouage & Ciré-d'Aunis";
 const DESC =
-  "Demandez un devis taxi gratuit à Marennes-Hiers-Brouage et Ciré-d'Aunis, avec un taxi basé en Charente-Maritime : trajet, date, véhicule électrique ou van 8 places, transport sanitaire conventionné et transport de groupe. Réponse rapide.";
+  "Demandez un devis taxi gratuit à Marennes-Hiers-Brouage et Ciré-d'Aunis, avec un taxi basé en Charente-Maritime : trajet, date, BMW iX1 ou Audi Q6 e-tron électriques, transport sanitaire conventionné. Réponse rapide.";
 const EMAIL = "accesstaxiap@gmail.com";
 
 export const Route = createFileRoute("/devis")({
@@ -56,10 +56,12 @@ export const Route = createFileRoute("/devis")({
             url: SITE,
             email: EMAIL,
             telephone: DRIVERS.map((d) => d.intl),
-            areaServed: ["Marennes-Hiers-Brouage", "Brouage", "Ciré-d'Aunis"].map((name) => ({ "@type": "City", name })),
+            areaServed: ["Marennes-Hiers-Brouage", "Brouage", "Ciré-d'Aunis"].map((name) => ({
+              "@type": "City",
+              name,
+            })),
             makesOffer: [
               { "@type": "Offer", name: "Transport sanitaire conventionné" },
-              { "@type": "Offer", name: "Transport de groupe 8 places" },
               { "@type": "Offer", name: "Transferts toutes gares et tous aéroports" },
             ],
           },
@@ -75,7 +77,7 @@ const COPY = {
     back: "Retour au site",
     eyebrow: "Devis gratuit",
     h1: "Demander un devis",
-    lead: "Décrivez votre trajet en une minute : nous vous répondons avec une estimation du prix qui ne prend pas en compte les bouchons, manifestations ou accidents, adaptée à votre véhicule et à vos besoins (transport pro et particulier, transport de groupe, longue distance).",
+    lead: "Décrivez votre trajet en une minute : nous vous répondons avec une estimation du prix qui ne prend pas en compte les bouchons, manifestations ou accidents, adaptée à votre véhicule et à vos besoins (transport pro et particulier, longue distance).",
     estimTag: "Estimation rapide",
     estimTitle: "Estimez votre trajet",
     formTag: "Formulaire de devis",
@@ -88,7 +90,7 @@ const COPY = {
     back: "Back to website",
     eyebrow: "Free quote",
     h1: "Request a quote",
-    lead: "Describe your journey in a minute: we reply with a price estimate that does not account for traffic, events or accidents, matched to your vehicle and your needs (business and private transport, group transport, long distance).",
+    lead: "Describe your journey in a minute: we reply with a price estimate that does not account for traffic, events or accidents, matched to your vehicle and your needs (business and private transport, long distance).",
     estimTag: "Quick estimate",
     estimTitle: "Estimate your ride",
     formTag: "Quote form",
