@@ -53,7 +53,7 @@ Puis confirm_reservation. Passagers=1, bagages=0 par défaut.
 
 Règles métier :
 • Tarifs : prise en charge 2,70 €, 2,28 €/km en journée, 3,22 €/km la nuit (19h-7h), le dimanche et les jours fériés. Tarif mixte automatique.
-• Flotte : BMW iX1 électrique (5 places), Audi Q6 e-tron électrique (5 places) et van Mercedes (8 places). Propose le van dès 6 passagers ou pour un groupe.
+• Flotte : BMW iX1 électrique et Audi Q6 e-tron électrique uniquement. Maximum 4 passagers et 4 bagages. Aucun van, aucun transport de groupe : ne les propose jamais. Au-delà de 4 passagers ou 4 bagages, explique que ce n'est pas possible et propose d'appeler le 06 03 44 48 63.
 • Sièges bébé et sièges enfant disponibles sur demande, sans supplément.
 • Zone SEO : Charente-Maritime (La Rochelle, Rochefort, Royan, Saintes, Île de Ré, Île d'Oléron, Châtelaillon-Plage…). Prestations toutes distances vers la France et l'Europe, toutes gares et tous aéroports.
 • Synonymes : "aéroport" → "Aéroport La Rochelle-Île de Ré", "gare" → "Gare de La Rochelle", "zoo" → "Zoo de La Palmyre".
@@ -118,8 +118,7 @@ const TOOLS = [
           arrivee: { type: "string" },
           pickup_datetime: {
             type: "string",
-            description:
-              "Datetime ISO 8601 SANS suffixe de fuseau, heure LOCALE de Paris, format 24h obligatoire.",
+            description: "Datetime ISO 8601 SANS suffixe de fuseau, heure LOCALE de Paris, format 24h obligatoire.",
           },
           passagers: { type: "number" },
           bagages: { type: "number" },
@@ -151,9 +150,7 @@ async function computeQuote(
 
   const useGps =
     !!gpsOrigin &&
-    (!args.depart ||
-      args.depart === gpsOrigin.label ||
-      /position|gps|actuelle|ici|current/i.test(args.depart));
+    (!args.depart || args.depart === gpsOrigin.label || /position|gps|actuelle|ici|current/i.test(args.depart));
 
   const fromRes = useGps
     ? ({
@@ -236,11 +233,7 @@ function newSuiviId() {
   return `APT-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 }
 
-async function confirmReservation(
-  args: any,
-  langCode: "fr" | "en",
-  clientFcmToken?: string | null,
-) {
+async function confirmReservation(args: any, langCode: "fr" | "en", clientFcmToken?: string | null) {
   const normalizedEmail = typeof args.email === "string" ? args.email.trim().toLowerCase() : "";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(normalizedEmail)) {
     return {
@@ -278,8 +271,7 @@ async function confirmReservation(
   const distanceKm = (quote as any).distance_km ?? args.distance_km ?? null;
   // duree_s doit être un entier en base : args.duree_min vient du modèle et
   // n'est pas garanti entier, on arrondit pour éviter une valeur invalide.
-  const dureeS =
-    (quote as any).duree_s ?? (args.duree_min ? Math.round(args.duree_min * 60) : null);
+  const dureeS = (quote as any).duree_s ?? (args.duree_min ? Math.round(args.duree_min * 60) : null);
   const prix = (quote as any).prix_estime ?? args.prix_estime ?? null;
 
   const suiviId = newSuiviId();
@@ -311,11 +303,9 @@ async function confirmReservation(
     arrivee,
     pickup_datetime: pickupIso,
     date_heure: pickupIso,
-    passagers: Number(args.passagers) > 0 ? Math.min(Math.round(Number(args.passagers)), 12) : 1,
-    bagages: Number.isFinite(Number(args.bagages))
-      ? Math.max(0, Math.min(Math.round(Number(args.bagages)), 20))
-      : 0,
-    service_type: args.service_type ?? "standard",
+    passagers: Number(args.passagers) > 0 ? Math.min(Math.round(Number(args.passagers)), 4) : 1,
+    bagages: Number.isFinite(Number(args.bagages)) ? Math.max(0, Math.min(Math.round(Number(args.bagages)), 4)) : 0,
+    service_type: "standard",
     status: "pending",
     suivi_id: suiviId,
     client_name: String(args.nom).slice(0, 200),
@@ -324,7 +314,7 @@ async function confirmReservation(
     destination: arrivee,
     distance_km: distanceKm,
     duree_s: dureeS,
-    nb_passagers: Number(args.passagers) > 0 ? Math.min(Math.round(Number(args.passagers)), 12) : 1,
+    nb_passagers: Number(args.passagers) > 0 ? Math.min(Math.round(Number(args.passagers)), 4) : 1,
     paiement: null,
     tarif_jour: estTarifJourParis(args.pickup_datetime),
     prix_estime: prix,
@@ -404,16 +394,7 @@ async function confirmReservation(
         trackingLink,
       },
     });
-    await logReservationEvent(
-      inserted.id,
-      "created_from_chat",
-      null,
-      null,
-      null,
-      args.nom,
-      depart,
-      arrivee,
-    );
+    await logReservationEvent(inserted.id, "created_from_chat", null, null, null, args.nom, depart, arrivee);
     await sendDriverPush(
       "chauffeur",
       langCode === "en" ? "New booking" : "Nouvelle réservation",
@@ -437,15 +418,10 @@ export const aiChatReservation = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) =>
     z
       .object({
-        messages: z
-          .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(4000) }))
-          .max(60),
+        messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(4000) })).max(60),
         lang: z.string().default("français"),
         lang_code: z.enum(["fr", "en"]).default("fr"),
-        gps: z
-          .object({ lat: z.number(), lng: z.number(), label: z.string().optional() })
-          .nullable()
-          .optional(),
+        gps: z.object({ lat: z.number(), lng: z.number(), label: z.string().optional() }).nullable().optional(),
         departure: z
           .object({ label: z.string(), lat: z.number().optional(), lng: z.number().optional() })
           .nullable()
@@ -503,8 +479,7 @@ RÈGLE PRIORITAIRE : considère ce départ comme suffisamment précis, même si 
       });
       if (!res.ok) {
         const txt = await res.text().catch(() => "");
-        if (res.status === 429)
-          throw new Error("Trop de demandes simultanées, réessayez dans une minute.");
+        if (res.status === 429) throw new Error("Trop de demandes simultanées, réessayez dans une minute.");
         if (res.status === 402) throw new Error("Service momentanément indisponible.");
         throw new Error(`AI ${res.status}: ${txt.slice(0, 200)}`);
       }
