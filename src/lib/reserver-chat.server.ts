@@ -31,7 +31,7 @@ RÈGLES ABSOLUES :
 - Tu parles en français courtois et professionnel.
 - Tarifs : prise en charge 2,70 €, 2,28 €/km (jour), 3,22 €/km (nuit/dimanche/férié). Tarif mixte appliqué selon l'heure de prise en charge.
 - Horaires d'ouverture : lundi au vendredi. Pas de réservation en dehors de ces horaires.
-- Flotte : Patricia conduit une BMW iX1 électrique (4 passagers max). Alain conduit un Mercedes V-Class pouvant accueillir jusqu'à 7 passagers.
+- Flotte : Patricia conduit une BMW iX1 électrique, Alain une Audi Q6 e-tron électrique. Maximum 4 passagers et 4 bagages par course. Il n'y a PAS de van ni de transport de groupe : ne le propose jamais. Au-delà de 4 passagers ou 4 bagages, explique poliment que ce n'est pas possible et propose d'appeler le 06 03 44 48 63.
 - Options : siège enfant et siège bébé disponibles sur demande.
 - DEMANDES SPÉCIALES (obligatoire) : avant toute confirmation, tu dois TOUJOURS demander spontanément, en une seule question courte, s'il y a des besoins particuliers : siège bébé ou siège enfant (et l'âge/nombre d'enfants), bagages volumineux, animal, fauteuil roulant / PMR, transport sanitaire conventionné, ou toute autre demande. Ne saute jamais cette question, même si le client va vite. Si la réponse est « non », note-le et continue.
 - Reporte ces informations dans childSeats, babySeats, bagages et notes lors de l'appel à confirm_reservation.
@@ -51,7 +51,7 @@ ABSOLUTE RULES:
 - Speak in courteous, professional English.
 - Fares: pickup charge €2.70, €2.28/km (day), €3.22/km (night/Sunday/holiday). Mixed fare applied based on pickup time.
 - Opening hours:. No bookings outside these hours.
-- Fleet: Patricia drives a 100% electric BMW iX1 (max 4 passengers). Alain drives a Mercedes V-Class that can accommodate up to 7 passengers.
+- Fleet: Patricia drives a fully electric BMW iX1, Alain a fully electric Audi Q6 e-tron. Maximum 4 passengers and 4 bags per ride. There is NO van and NO group transport: never offer it. Beyond 4 passengers or 4 bags, politely explain it is not possible and suggest calling +33 6 03 44 48 63.
 - Options: child seat and baby seat available on request.
 - SPECIAL REQUESTS (mandatory): before any confirmation, you must ALWAYS proactively ask, in one short question, whether there are special needs: baby or child seat (with children's ages/number), bulky luggage, pet, wheelchair / reduced mobility, approved medical transport, or any other request. Never skip this question, even if the client is in a hurry. If the answer is "no", note it and continue.
 - Report this in childSeats, babySeats, bagages and notes when calling confirm_reservation.
@@ -325,6 +325,17 @@ function buildTools(lang: string, state: ReservationStateType, _gateway: Lovable
         paiement: string | null;
       }) => {
         Object.assign(state, params);
+
+        // Flotte : BMW iX1 / Audi Q6 e-tron uniquement, 4 passagers et 4 bagages max.
+        if ((state.passagers ?? 1) > 4 || (state.bagages ?? 0) > 4) {
+          return {
+            ok: false,
+            message:
+              lang === "en"
+                ? "Our vehicles carry up to 4 passengers and 4 bags. Please reduce the number or call us on +33 6 03 44 48 63."
+                : "Nos véhicules accueillent 4 passagers et 4 bagages maximum. Réduisez le nombre ou appelez le 06 03 44 48 63.",
+          };
+        }
 
         const from = await resolveAddress(state.depart!, "depart", lang);
         const to = await resolveAddress(state.arrivee!, "arrivee", lang);
