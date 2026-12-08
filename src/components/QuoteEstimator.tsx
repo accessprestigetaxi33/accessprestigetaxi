@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowRight, Calculator, Info, Loader2, MapPin, Repeat, Users } from "lucide-react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { searchAddress } from "@/lib/googleGeocode";
@@ -30,11 +30,9 @@ const COPY = {
     passagers: "Passagers",
     vehicule: "Véhicule",
     vehicules: [
-      { v: "BMW iX1 100 % électrique — 5 places", max: 4 },
-      { v: "Audi Q6 e-tron électrique — 5 places", max: 4 },
-      { v: "Van Mercedes classe V — 8 places", max: 7 },
+      { v: "BMW iX1 100 % électrique — 4 passagers", max: 4 },
+      { v: "Audi Q6 e-tron électrique — 4 passagers", max: 4 },
     ],
-    autoVan: "Van Mercedes sélectionné automatiquement (plus de 4 passagers).",
     compute: "Calculer l'estimation",
     computing: "Calcul en cours…",
     result: "Estimation",
@@ -60,11 +58,9 @@ const COPY = {
     passagers: "Passengers",
     vehicule: "Vehicle",
     vehicules: [
-      { v: "BMW iX1 fully electric — 5 seats", max: 4 },
-      { v: "Audi Q6 e-tron electric — 5 seats", max: 4 },
-      { v: "Mercedes V-Class van — 8 seats", max: 7 },
+      { v: "BMW iX1 fully electric — 4 passengers", max: 4 },
+      { v: "Audi Q6 e-tron electric — 4 passengers", max: 4 },
     ],
-    autoVan: "Mercedes van selected automatically (more than 4 passengers).",
     compute: "Calculate estimate",
     computing: "Calculating…",
     result: "Estimate",
@@ -124,14 +120,6 @@ export function QuoteEstimator({ onQuote }: { onQuote?: (p: EstimatePayload) => 
   const [error, setError] = useState<string | null>(null);
   const [route, setRoute] = useState<{ km: number; min: number } | null>(null);
   const resultRef = useRef<HTMLDivElement | null>(null);
-
-  // Au-delà de 4 passagers, seul le van 8 places convient.
-  useEffect(() => {
-    const list = c.vehicules;
-    if (passagers > 4) setVehicule(list[2].v);
-    else if (vehicule === list[2].v && passagers <= 4) setVehicule(list[0].v);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [passagers, lang]);
 
   const detail = useMemo(() => {
     if (!route) return null;
@@ -247,9 +235,9 @@ export function QuoteEstimator({ onQuote }: { onQuote?: (p: EstimatePayload) => 
             <input
               type="number"
               min={1}
-              max={8}
+              max={4}
               value={passagers}
-              onChange={(e) => setPassagers(Math.min(8, Math.max(1, Number(e.target.value) || 1)))}
+              onChange={(e) => setPassagers(Math.min(4, Math.max(1, Number(e.target.value) || 1)))}
               className={`${inputCls} pr-10`}
             />
             <Users className="pointer-events-none absolute right-3 top-3.5 h-4 w-4 text-primary" />
@@ -258,18 +246,14 @@ export function QuoteEstimator({ onQuote }: { onQuote?: (p: EstimatePayload) => 
         <label className="block">
           <span className={labelCls}>{c.vehicule}</span>
           <select value={vehicule} onChange={(e) => setVehicule(e.target.value)} className={`${inputCls} mt-1.5`}>
-            {c.vehicules
-              .filter((v) => passagers <= v.max)
-              .map((v) => (
-                <option key={v.v} value={v.v}>
-                  {v.v}
-                </option>
-              ))}
+            {c.vehicules.map((v) => (
+              <option key={v.v} value={v.v}>
+                {v.v}
+              </option>
+            ))}
           </select>
         </label>
       </div>
-
-      {passagers > 4 && <p className="mt-2 text-xs text-primary">{c.autoVan}</p>}
 
       <label className="mt-3 flex min-h-[44px] cursor-pointer items-center gap-3 text-sm">
         <input
