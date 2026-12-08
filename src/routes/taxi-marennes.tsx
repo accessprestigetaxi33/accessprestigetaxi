@@ -82,7 +82,6 @@ const COPY = {
     fleet: [
       "BMW iX1 100 % électrique (Patricia) — 4 passagers",
       "Audi Q6 e-tron 100 % électrique (Alain) — 4 passagers",
-      "Van Mercedes Classe V (Alain) — jusqu'à 7 passagers",
       "Sièges bébé et rehausseurs disponibles sur demande",
     ],
     ctaT: "Réservez votre taxi à Marennes",
@@ -113,7 +112,6 @@ const COPY = {
     fleet: [
       "Fully electric BMW iX1 (Patricia) — 4 passengers",
       "Fully electric Audi Q6 e-tron (Alain) — 4 passengers",
-      "Mercedes V-Class van (Alain) — up to 7 passengers",
       "Baby seats and boosters available on request",
     ],
     ctaT: "Book your taxi in Marennes",
@@ -196,7 +194,7 @@ function TaxiMarennesPage() {
           itemListElement: [
             "Trajets locaux",
             "Transport médical conventionné",
-            "Transport de groupe (jusqu'à 7 passagers)",
+            "Chauffeur privé (jusqu'à 4 passagers)",
           ].map((name) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name },
