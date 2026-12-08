@@ -45,7 +45,6 @@ import { placesReverse } from "@/lib/places";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import bmwIx1Photo from "@/assets/bmw-ix1.webp";
 import audiQ6EtronPhoto from "@/assets/audi-q6-etron.webp";
-import mercedesVClassPhoto from "@/assets/mercedes-v-class.webp";
 
 /* ────────────────────────────── i18n ────────────────────────────── */
 
@@ -99,7 +98,6 @@ const T = {
     duration: "Durée estimée",
     vehicle: "Véhicule proposé",
     berline: "BMW iX1 / Audi Q6 e-tron électriques · jusqu'à 4 passagers",
-    van: "Van Mercedes V-Class · jusqu'à 8 passagers",
     price: "Tarif estimé",
     detail_base: "Prise en charge",
     detail_day: "Km tarif jour",
@@ -152,9 +150,6 @@ const T = {
     veh_bmw_cap: "Électrique · jusqu'à 4 passagers",
     veh_q6: "Audi Q6 e-tron",
     veh_q6_cap: "Électrique · jusqu'à 4 passagers",
-    veh_van: "Van Mercedes V-Class",
-    veh_van_cap: "Jusqu'à 8 passagers",
-    veh_pax_limit: "Van requis au-delà de 4 passagers ou 4 bagages",
     veh_other: "Besoin d'un autre véhicule ?",
     veh_other_cta: "Contactez-nous",
     veh_other_note: "nous avons la solution adaptée.",
@@ -224,7 +219,6 @@ const T = {
     duration: "Estimated time",
     vehicle: "Suggested vehicle",
     berline: "BMW iX1 / Audi Q6 e-tron electric · up to 4 passengers",
-    van: "Mercedes V-Class van · up to 8 passengers",
     price: "Estimated fare",
     detail_base: "Pick-up charge",
     detail_day: "Day-rate km",
@@ -277,9 +271,6 @@ const T = {
     veh_bmw_cap: "Electric · up to 4 passengers",
     veh_q6: "Audi Q6 e-tron",
     veh_q6_cap: "Electric · up to 4 passengers",
-    veh_van: "Mercedes V-Class van",
-    veh_van_cap: "Up to 8 passengers",
-    veh_pax_limit: "Van required beyond 4 passengers or 4 bags",
     veh_other: "Need a different vehicle?",
     veh_other_cta: "Contact us",
     veh_other_note: "we'll find the right fit.",
@@ -581,12 +572,10 @@ export function BookingStudio() {
   const [quickWhen, setQuickWhen] = useState<"now" | "asap" | "1h" | "tomorrow" | null>("asap");
   const [pax, setPax] = useState(1);
   const [bags, setBags] = useState(1);
-  // Choix explicite du client parmi les 3 véhicules (BMW iX1 / Audi Q6 e-tron /
-  // van Mercedes). Avant cet ajout, la carte n'était qu'un affichage lecture
-  // seule déterminé automatiquement par le serveur selon le nombre de
-  // passagers — impossible de choisir. `null` tant que le client n'a pas
-  // cliqué : on affiche alors une suggestion par défaut (voir `vehiculeEffectif`).
-  const [vehiculeManuel, setVehiculeManuel] = useState<"bmw" | "q6" | "van" | null>(null);
+  // Choix explicite du client entre les 2 véhicules (BMW iX1 / Audi Q6 e-tron).
+  // `null` tant que le client n'a pas cliqué : on affiche alors l'Audi Q6 e-tron
+  // par défaut (voir `vehiculeEffectif`).
+  const [vehiculeManuel, setVehiculeManuel] = useState<"bmw" | "q6" | null>(null);
   const [options, setOptions] = useState<string[]>([]);
   const [paiement, setPaiement] = useState<"cb" | "especes" | "facture">("cb");
   const [nom, setNom] = useState("");
@@ -613,27 +602,13 @@ export function BookingStudio() {
   // Si la permission n'a jamais été demandée, ceci ne déclenche PAS la popup
   // du navigateur — le bouton reste visible pour un clic explicite.
   const push = usePushNotifications({ autoAudience: "client" });
-  // Les berlines électriques (BMW iX1 / Audi Q6 e-tron) ne sont proposables
-  // que si le trajet resterait en tarif "berline" côté serveur. Règle exacte
-  // reprise de `pickVehicle` (booking.server.ts) : le van est imposé dès que
-  // passagers > 4 OU bagages > 4 — garder ces deux fichiers synchronisés si
-  // cette règle change un jour côté serveur.
-  const BERLINE_MAX_PAX = 4;
-  const BERLINE_MAX_BAGS = 4;
-  const berlineIndisponible = pax > BERLINE_MAX_PAX || bags > BERLINE_MAX_BAGS;
-  // Si le client avait choisi une berline puis dépasse la capacité (passagers
-  // ou bagages), on bascule automatiquement sur le van plutôt que de laisser
-  // une sélection invalide.
-  useEffect(() => {
-    if (berlineIndisponible && (vehiculeManuel === "bmw" || vehiculeManuel === "q6")) {
-      setVehiculeManuel("van");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [berlineIndisponible]);
-  // Tant que le client n'a pas cliqué sur une carte, on affiche une
-  // suggestion par défaut (Audi Q6 e-tron, ou van si le nombre de passagers
-  // l'impose) — dès qu'il clique, son choix prime.
-  const vehiculeEffectif: "bmw" | "q6" | "van" = vehiculeManuel ?? (berlineIndisponible ? "van" : "q6");
+  // Flotte : BMW iX1 et Audi Q6 e-tron uniquement (plus de van).
+  // Capacité maximale : 4 passagers et 4 bagages — les steppers sont bornés.
+  const MAX_PAX = 4;
+  const MAX_BAGS = 4;
+  // Tant que le client n'a pas cliqué sur une carte, on affiche l'Audi Q6
+  // e-tron par défaut — dès qu'il clique, son choix prime.
+  const vehiculeEffectif: "bmw" | "q6" = vehiculeManuel ?? "q6";
   const [quote, setQuote] = useState<QuoteState>({ loading: false, error: null, data: null });
   // Clé d'idempotence : identique pour tous les clics d'une même réservation.
   const requestIdRef = useRef<string>("");
@@ -1057,10 +1032,10 @@ export function BookingStudio() {
               <Car className="h-5 w-5 text-[#e8bd5d]" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-semibold">{q.vehicule === "van" ? L.van : L.berline}</span>
+              <span className="block truncate text-sm font-semibold">{L.berline}</span>
               <span className="flex items-center gap-1 text-xs text-white/60">
                 <Users className="h-3.5 w-3.5" />
-                {q.vehicule === "van" ? L.veh_van_cap : L.veh_berline_cap}
+                {L.veh_berline_cap}
               </span>
             </span>
             <span className="shrink-0 text-right">
@@ -1369,7 +1344,7 @@ export function BookingStudio() {
                 icon={<Users className="h-4 w-4" />}
                 value={pax}
                 min={1}
-                max={7}
+                max={MAX_PAX}
                 onChange={setPax}
               />
               <Stepper
@@ -1377,7 +1352,7 @@ export function BookingStudio() {
                 icon={<Briefcase className="h-4 w-4" />}
                 value={bags}
                 min={0}
-                max={10}
+                max={MAX_BAGS}
                 onChange={setBags}
               />
             </div>
@@ -1407,15 +1382,10 @@ export function BookingStudio() {
                 [
                   { id: "bmw" as const, name: L.veh_bmw, cap: L.veh_bmw_cap, photo: bmwIx1Photo },
                   { id: "q6" as const, name: L.veh_q6, cap: L.veh_q6_cap, photo: audiQ6EtronPhoto },
-                  { id: "van" as const, name: L.veh_van, cap: L.veh_van_cap, photo: mercedesVClassPhoto },
                 ] as const
               ).map((v) => {
-                // BMW iX1 et Audi Q6 e-tron ne sont proposables que jusqu'à 4
-                // passagers et 4 bagages (règle serveur `pickVehicle`) ; au-delà,
-                // seul le van reste cliquable. Le tarif (jour/nuit/km) reste
-                // identique pour les 3 véhicules ; c'est `computeQuote` côté
-                // serveur qui choisit déjà la bonne classe tarifaire.
-                const disabled = v.id !== "van" && berlineIndisponible;
+                // Le tarif (jour/nuit/km) est identique pour les 2 véhicules.
+                const disabled = false;
                 const isSelected = vehiculeEffectif === v.id;
                 return (
                   <button
@@ -1453,7 +1423,7 @@ export function BookingStudio() {
                       <span className="block truncate text-sm font-semibold">{v.name}</span>
                       <span className="flex items-center gap-1 text-xs text-white/60">
                         <Users className="h-3.5 w-3.5" />
-                        {disabled ? L.veh_pax_limit : v.cap}
+                        {v.cap}
                       </span>
                     </span>
                     {isSelected && !disabled && (
