@@ -12,7 +12,7 @@ export type RideQuote = {
   dureeS: number;
   pickupIso: string;
   prix: DetailPrix;
-  vehicule: "berline" | "van";
+  vehicule: "berline";
 };
 
 export async function resolvePlace(
@@ -29,8 +29,12 @@ export async function resolvePlace(
   return { label: g.label, lat: g.lat, lng: g.lng };
 }
 
-export function pickVehicle(passagers: number, bagages: number): "berline" | "van" {
-  return passagers > 4 || bagages > 4 ? "van" : "berline";
+/** Flotte : BMW iX1 / Audi Q6 e-tron uniquement (plus de van). 4 passagers et 4 bagages max. */
+export const MAX_PASSAGERS = 4;
+export const MAX_BAGAGES = 4;
+
+export function pickVehicle(_passagers: number, _bagages: number): "berline" {
+  return "berline";
 }
 
 export async function computeQuote(args: {
@@ -46,14 +50,11 @@ export async function computeQuote(args: {
     resolvePlace(args.depart, args.departCoord),
     resolvePlace(args.arrivee, args.arriveeCoord),
   ]);
+  if (args.passagers > MAX_PASSAGERS || args.bagages > MAX_BAGAGES) throw new Error("CAPACITY_EXCEEDED");
   if (!from) throw new Error("DEPART_UNRESOLVED");
   if (!to) throw new Error("ARRIVEE_UNRESOLVED");
 
-  const route = await routeGoogle(
-    { lat: from.lat, lng: from.lng },
-    { lat: to.lat, lng: to.lng },
-    args.pickupIso,
-  );
+  const route = await routeGoogle({ lat: from.lat, lng: from.lng }, { lat: to.lat, lng: to.lng }, args.pickupIso);
   if (!route || !(route.distanceKm > 0)) throw new Error("ROUTE_FAILED");
 
   const dureeMin = Math.max(Math.round(route.dureeS / 60), 1);
