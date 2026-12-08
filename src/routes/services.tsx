@@ -12,11 +12,11 @@ const SERVICES_URL = absoluteUrl("/services");
 const META = {
   fr: {
     title: "Prestations taxi Marennes, Brouage & Ciré-d'Aunis",
-    desc: "Taxi à Marennes-Hiers-Brouage et Ciré-d'Aunis : transport santé conventionné, transferts toutes gares et tous aéroports, mise à disposition avec chauffeur, transport de groupe 8 places et trajets toutes distances, en véhicules électriques.",
+    desc: "Taxi à Marennes-Hiers-Brouage et Ciré-d'Aunis : transport santé conventionné, transferts toutes gares et tous aéroports, mise à disposition avec chauffeur et trajets toutes distances, en véhicules électriques (jusqu'à 4 passagers).",
   },
   en: {
     title: "Taxi services in Marennes, Brouage & Ciré-d'Aunis",
-    desc: "Taxi in Marennes-Hiers-Brouage and Ciré-d'Aunis: covered medical transport (wheelchair accessible), transfers to every station and airport, chauffeur hire, 8-seat group transport and all-distance journeys, with electric vehicles.",
+    desc: "Taxi in Marennes-Hiers-Brouage and Ciré-d'Aunis: covered medical transport (wheelchair accessible), transfers to every station and airport, chauffeur hire and all-distance journeys, with electric vehicles (up to 4 passengers).",
   },
 } as const;
 
@@ -26,7 +26,6 @@ const PRESTATION_BY_CARD: Record<string, string> = {
   transferts: "transfert",
   pro: "mise-a-dispo",
   "mise-a-disposition": "mise-a-dispo",
-  groupe: "groupe",
   distances: "longue-distance",
 };
 
@@ -44,7 +43,6 @@ const SERVICE_LIST = [
     description: "Trajets business, hôtels et campings, discrétion et ponctualité.",
   },
   { name: "Mise à disposition avec chauffeur", description: "Demi-journée, journée complète ou événementiel." },
-  { name: "Transport de groupe", description: "Van Mercedes classe V jusqu'à 8 places, bagages volumineux acceptés." },
   { name: "Trajets toutes distances", description: "Longue distance en France et en Europe, sur réservation." },
 ];
 
@@ -70,7 +68,7 @@ export const Route = createFileRoute("/services")({
     const pageUrl = ogPageUrl("/services", lang);
     return {
       meta: [
-        keywordsMeta(["taxi conventionné Marennes", "transport médical Brouage", "taxi 8 places Marennes", "taxi Ciré-d'Aunis"]),
+        keywordsMeta(["taxi conventionné Marennes", "transport médical Brouage", "taxi Ciré-d'Aunis"]),
         { title: m.title },
         { name: "description", content: m.desc },
         { property: "og:title", content: m.title },
@@ -107,7 +105,10 @@ export const Route = createFileRoute("/services")({
                 name: "Access Prestige Taxi",
                 url: "https://www.accessprestigetaxi.fr",
                 email: "accesstaxiap@gmail.com",
-                areaServed: ["Marennes-Hiers-Brouage", "Brouage", "Ciré-d'Aunis"].map((name) => ({ "@type": "City", name })),
+                areaServed: ["Marennes-Hiers-Brouage", "Brouage", "Ciré-d'Aunis"].map((name) => ({
+                  "@type": "City",
+                  name,
+                })),
                 hasOfferCatalog: {
                   "@type": "OfferCatalog",
                   name: "Prestations Access Prestige Taxi",
@@ -118,7 +119,10 @@ export const Route = createFileRoute("/services")({
                       name: svc.name,
                       description: svc.description,
                       serviceType: svc.name,
-                      areaServed: ["Marennes-Hiers-Brouage", "Brouage", "Ciré-d'Aunis"].map((name) => ({ "@type": "City", name })),
+                      areaServed: ["Marennes-Hiers-Brouage", "Brouage", "Ciré-d'Aunis"].map((name) => ({
+                        "@type": "City",
+                        name,
+                      })),
                       provider: { "@id": "https://www.accessprestigetaxi.fr/#business" },
                     },
                   })),
@@ -145,7 +149,9 @@ function ServicesPage() {
   const { lang } = useI18n();
   const isEn = lang === "en";
   // Catalogue unique (ex-section "Nos services" de la page d'accueil + détails).
-  const services = isEn ? SERVICE_CARDS_EN : SERVICE_CARDS_FR;
+  // La carte "groupe" (van Mercedes) est retirée : flotte limitée à la BMW iX1
+  // et à l'Audi Q6 e-tron, 4 passagers maximum.
+  const services = (isEn ? SERVICE_CARDS_EN : SERVICE_CARDS_FR).filter((s) => s.id !== "groupe");
   const quoteLabel = isEn ? "Request a quote" : "Demander un devis";
   const quoteForLabel = isEn ? "Request a quote for this service" : "Demander un devis pour cette prestation";
 
