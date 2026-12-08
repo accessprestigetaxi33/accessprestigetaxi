@@ -31,7 +31,7 @@ import { useI18n, useT } from "@/i18n/I18nProvider";
 import { DRIVERS } from "@/data/drivers";
 import logo from "@/assets/tcb-logo-badge.webp";
 import { supabase } from "@/lib/nova-supabase";
-import photoVanReal from "@/assets/apt-van-real.webp.asset.json";
+import photoQ6Real from "@/assets/apt-q6-real.png";
 
 const ACTIVE_STATUSES = new Set(["nouvelle", "pending", "accepted", "en_route", "arrived"]);
 
@@ -322,9 +322,13 @@ function ClientDashboard() {
   // sur le libellé d'exemple de la maquette (Marennes → Brouage) plutôt que sur un tiret vide.
   const heroRide = (activeRide || nextRide) as any;
   const heroDepMain = heroRide ? heroRide.depart || "—" : "Marennes";
-  const heroDepSub = heroRide ? heroRide.depart_detail || heroRide.adresse_depart || "" : "Centre-ville, 17320 Marennes-Hiers-Brouage";
+  const heroDepSub = heroRide
+    ? heroRide.depart_detail || heroRide.adresse_depart || ""
+    : "Centre-ville, 17320 Marennes-Hiers-Brouage";
   const heroArrMain = heroRide ? heroRide.arrivee || heroRide.destination || "—" : "Citadelle de Brouage";
-  const heroArrSub = heroRide ? heroRide.arrivee_detail || heroRide.adresse_arrivee || "" : "17320 Marennes-Hiers-Brouage";
+  const heroArrSub = heroRide
+    ? heroRide.arrivee_detail || heroRide.adresse_arrivee || ""
+    : "17320 Marennes-Hiers-Brouage";
   // Titre du bandeau : "Course en cours" si une course est déjà active, sinon
   // "Prochaine course" (y compris pour l'aperçu d'exemple sans course réelle).
   const heroTitle = activeRide ? c.activeRide : c.nextRide;
@@ -455,7 +459,7 @@ function ClientDashboard() {
                       </div>
                     </div>
                   </div>
-                  <img src={photoVanReal.url} alt="" className="cd-next-car" />
+                  <img src={photoQ6Real} alt="" className="cd-next-car" />
                 </div>
                 <div className="cd-next-actions">
                   <Link to="/client/trajets">{c.track}</Link>
@@ -479,10 +483,7 @@ function ClientDashboard() {
                 <ClientMessagesCard clientToken={session?.token ?? ""} />
               </div>
               <div className="cd-section">
-                <ClientPushOptInCard
-                  clientAccountId={session?.id}
-                  clientSessionToken={session?.token ?? ""}
-                />
+                <ClientPushOptInCard clientAccountId={session?.id} clientSessionToken={session?.token ?? ""} />
               </div>
               <nav className="cd-quick" aria-label={c.eyebrow}>
                 <Link to="/reserver">
