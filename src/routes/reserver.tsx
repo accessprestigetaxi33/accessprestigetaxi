@@ -22,9 +22,9 @@ const OG_IMAGE_EN = ogImageUrl(ogReserverEn.url);
 const OG_IMAGE_W = "1200";
 const OG_IMAGE_H = "630";
 const OG_ALT_FR =
-  "Access Prestige Taxi — réservez votre taxi à Marennes-Hiers-Brouage et Ciré-d'Aunis, BMW iX1 et Audi Q6 électriques 5 places, van Mercedes 8 places";
+  "Access Prestige Taxi — réservez votre taxi à Marennes-Hiers-Brouage et Ciré-d'Aunis, BMW iX1 et Audi Q6 e-tron 100 % électriques";
 const OG_ALT_EN =
-  "Access Prestige Taxi — book your taxi in Marennes-Hiers-Brouage and Ciré-d'Aunis, 5-seat electric BMW iX1 and Audi Q6, 8-seat Mercedes van";
+  "Access Prestige Taxi — book your taxi in Marennes-Hiers-Brouage and Ciré-d'Aunis, fully electric BMW iX1 and Audi Q6 e-tron";
 
 const RESERVER_SOCIAL_FR = {
   title: RESERVER_TITLE_FR,
@@ -57,7 +57,15 @@ export const Route = createFileRoute("/reserver")({
 
     return {
       meta: [
-        keywordsMeta(["réserver taxi Marennes", "réservation taxi Marennes-Hiers-Brouage", "taxi Marennes en ligne", "taxi Ciré-d'Aunis"], { core: false }),
+        keywordsMeta(
+          [
+            "réserver taxi Marennes",
+            "réservation taxi Marennes-Hiers-Brouage",
+            "taxi Marennes en ligne",
+            "taxi Ciré-d'Aunis",
+          ],
+          { core: false },
+        ),
         { title },
         { name: "description", content: desc },
         { property: "og:site_name", content: "Access Prestige Taxi" },
@@ -94,8 +102,16 @@ export const Route = createFileRoute("/reserver")({
                 ...localBusinessNode(),
                 description:
                   "Access Taxi PBR, taxi et chauffeur privé à Marennes-Hiers-Brouage (17320) et Ciré-d'Aunis : transport privé, chauffeur privé et transport médical conventionné, 5j/7 de 8h à 20h.",
-                knowsAbout: ["Taxi Marennes-Hiers-Brouage", "Taxi Ciré-d'Aunis", "Transport médical conventionné", "Chauffeur privé"],
-                areaServed: [{ "@type": "City", name: "Marennes-Hiers-Brouage" }, { "@type": "City", name: "Ciré-d'Aunis" }],
+                knowsAbout: [
+                  "Taxi Marennes-Hiers-Brouage",
+                  "Taxi Ciré-d'Aunis",
+                  "Transport médical conventionné",
+                  "Chauffeur privé",
+                ],
+                areaServed: [
+                  { "@type": "City", name: "Marennes-Hiers-Brouage" },
+                  { "@type": "City", name: "Ciré-d'Aunis" },
+                ],
               },
               {
                 "@type": "WebPage",
@@ -137,7 +153,10 @@ export const Route = createFileRoute("/reserver")({
             url: RESERVER_URL,
             description: RESERVER_DESC_FR,
             alternateName: RESERVER_TITLE_EN,
-            areaServed: [{ "@type": "City", name: "Marennes-Hiers-Brouage" }, { "@type": "City", name: "Ciré-d'Aunis" }],
+            areaServed: [
+              { "@type": "City", name: "Marennes-Hiers-Brouage" },
+              { "@type": "City", name: "Ciré-d'Aunis" },
+            ],
             availableLanguage: ["fr", "en"],
             provider: businessRef,
             potentialAction: {
@@ -194,10 +213,10 @@ export const Route = createFileRoute("/reserver")({
               },
               {
                 "@type": "Question",
-                name: "Proposez-vous des sièges bébé et le transport de groupe ?",
+                name: "Proposez-vous des sièges bébé et combien de passagers acceptez-vous ?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Oui. Sièges bébé et rehausseurs enfants sont disponibles sur demande, et le van Mercedes permet de transporter jusqu'à 7 passagers avec leurs bagages.",
+                  text: "Oui. Sièges bébé et rehausseurs enfants sont disponibles sur demande. Nos véhicules, BMW iX1 et Audi Q6 e-tron, accueillent jusqu'à 4 passagers et 4 bagages.",
                 },
               },
               {
