@@ -21,15 +21,15 @@ const COPY: Record<"fr" | "en", { eyebrow: string; title: string; lead: string; 
       },
       {
         q: "Vos véhicules sont-ils vraiment 100 % électriques ?",
-        a: "La BMW iX1 de Patricia et l'Audi Q6 e-tron sont 100 % électriques, chacun en 5 places : zéro émission à l'usage, aucune vibration, un habitacle silencieux. Le van Mercedes V-Class d'Alain est un véhicule 8 places adapté aux groupes et aux bagages.",
+        a: "Oui : la BMW iX1 de Patricia et l'Audi Q6 e-tron d'Alain sont 100 % électriques, jusqu'à 4 passagers chacune : zéro émission à l'usage, aucune vibration, un habitacle silencieux.",
       },
       {
         q: "Quel véhicule choisir selon mon trajet ?",
-        a: "BMW iX1 5 places pour les trajets du quotidien, Audi Q6 e-tron 5 places pour les déplacements professionnels et les prestations toutes distances, van Mercedes 8 places pour les familles, les équipes et les transferts avec beaucoup de bagages.",
+        a: "BMW iX1 pour les trajets du quotidien, Audi Q6 e-tron pour les déplacements professionnels et les prestations toutes distances. Les deux accueillent jusqu'à 4 passagers et 4 bagages.",
       },
       {
         q: "Combien de bagages puis-je emporter ?",
-        a: "Comptez 2 valises cabine et 2 grandes valises dans la BMW iX1 ou l'Audi Q6 e-tron. Le van Mercedes 8 places offre un volume bien plus important. Signalez vélos, planches de surf, poussettes, fauteuil roulant ou instruments à la réservation : nous adaptons le véhicule.",
+        a: "Jusqu'à 4 bagages par course : par exemple 2 valises cabine et 2 grandes valises dans la BMW iX1 ou l'Audi Q6 e-tron. Signalez vélos, planches de surf, poussettes, fauteuil roulant ou instruments à la réservation : nous adaptons le véhicule.",
       },
       {
         q: "Proposez-vous des sièges bébé et des sièges enfant ?",
@@ -42,10 +42,6 @@ const COPY: Record<"fr" | "en", { eyebrow: string; title: string; lead: string; 
       {
         q: "Comment suivre ma course et récupérer ma facture ?",
         a: "Chaque réservation génère un lien de suivi en temps réel, partageable avec vos proches. En fin de course, votre reçu détaillé est disponible en ligne et téléchargeable en PDF depuis votre espace client.",
-      },
-      {
-        q: "Puis-je réserver un transport de groupe ?",
-        a: "Oui : le van Mercedes 8 places accueille les groupes en un seul trajet et à un seul tarif — mariages, séminaires, sorties, transferts vers toutes les gares et tous les aéroports.",
       },
     ],
   },
@@ -65,15 +61,15 @@ const COPY: Record<"fr" | "en", { eyebrow: string; title: string; lead: string; 
       },
       {
         q: "Are your vehicles really 100% electric?",
-        a: "Patricia's BMW iX1 and the Audi Q6 e-tron are fully electric 5-seat vehicles: zero tailpipe emissions, no vibration and a silent cabin. Alain's Mercedes V-Class is an 8-seat vehicle for groups and luggage.",
+        a: "Yes: Patricia's BMW iX1 and Alain's Audi Q6 e-tron are fully electric, each carrying up to 4 passengers: zero tailpipe emissions, no vibration and a silent cabin.",
       },
       {
         q: "Which vehicle should I choose?",
-        a: "The 5-seat BMW iX1 suits everyday trips, the 5-seat Audi Q6 e-tron suits business and all-distance services, and the 8-seat Mercedes van suits families, teams and transfers with plenty of luggage.",
+        a: "The BMW iX1 suits everyday trips and the Audi Q6 e-tron suits business and all-distance services. Both carry up to 4 passengers and 4 bags.",
       },
       {
         q: "How much luggage can I bring?",
-        a: "Expect 2 cabin bags and 2 large suitcases in the BMW iX1 or Audi Q6 e-tron. The 8-seat Mercedes van offers much more room. Mention bikes, surfboards, prams, wheelchairs or instruments when booking and we'll match the right vehicle.",
+        a: "Up to 4 bags per ride: for example 2 cabin bags and 2 large suitcases in the BMW iX1 or Audi Q6 e-tron. Mention bikes, surfboards, prams, wheelchairs or instruments when booking and we'll match the right vehicle.",
       },
       {
         q: "Do you provide baby and child seats?",
@@ -86,10 +82,6 @@ const COPY: Record<"fr" | "en", { eyebrow: string; title: string; lead: string; 
       {
         q: "How do I track my ride and get my receipt?",
         a: "Every booking generates a real-time tracking link you can share with family. At the end of the ride, your detailed receipt is available online and downloadable as a PDF from your client area.",
-      },
-      {
-        q: "Can I book group transport?",
-        a: "Yes: the 8-seat Mercedes van carries groups in one trip at a single fare — weddings, conferences, nights out, and transfers to all stations and airports.",
       },
     ],
   },
