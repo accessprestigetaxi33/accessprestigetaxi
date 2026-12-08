@@ -9,7 +9,6 @@ import photoMedical from "@/assets/apt-medical.webp";
 import photoAirport from "@/assets/apt-airport.webp";
 import photoBusiness from "@/assets/apt-business.webp";
 import photoInterior from "@/assets/apt-interior.jpg.asset.json";
-import photoVanReal from "@/assets/apt-van-real.webp.asset.json";
 import photoAudiReal from "@/assets/apt-audi-real.webp.asset.json";
 
 export type ServiceCard = {
@@ -60,17 +59,6 @@ export const SERVICE_CARDS_FR: ServiceCard[] = [
     title: "Mise à disposition avec chauffeur",
     desc: "Une demi-journée, une journée, un événement : le même chauffeur reste à vos côtés du premier au dernier trajet.",
     points: ["Demi-journée", "Journée complète", "Événementiel : mariage, congrès, tournage, visite œnologique"],
-  },
-  {
-    id: "groupe",
-    photo: photoVanReal.url,
-    title: "Transport de groupe",
-    desc: "Jusqu'à 8 personnes et leurs bagages, dans le même van Mercedes classe V, pour un tarif unique.",
-    points: [
-      "8 places et grand volume de bagages",
-      "Groupe, famille, mariage ou déplacement professionnel",
-      "Un seul véhicule, un seul tarif",
-    ],
   },
   {
     id: "distances",
@@ -125,17 +113,6 @@ export const SERVICE_CARDS_EN: ServiceCard[] = [
     title: "Chauffeur hire",
     desc: "Half a day, a full day, an event: the same driver stays with you from the first stop to the last.",
     points: ["Half-day hire", "Full-day hire", "Events: weddings, conferences, film shoots, wine tours"],
-  },
-  {
-    id: "groupe",
-    photo: photoVanReal.url,
-    title: "Group transport",
-    desc: "Up to 8 people and their luggage, in the same Mercedes V-Class van, for one single fare.",
-    points: [
-      "8 seats and generous luggage space",
-      "Group, family, wedding or business trip",
-      "One vehicle, one single fare",
-    ],
   },
   {
     id: "distances",
