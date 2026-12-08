@@ -22,21 +22,17 @@ const COPY = {
     vehicule: "Véhicule souhaité",
     vehicules: [
       { v: "indifferent", l: "Indifférent (au choix des chauffeurs)" },
-      { v: "bmw", l: "BMW iX1 100 % électrique — 5 places" },
-      { v: "audi", l: "Audi Q6 e-tron électrique — 5 places" },
-      { v: "van", l: "Van Mercedes classe V — 8 places" },
+      { v: "bmw", l: "BMW iX1 100 % électrique — 4 passagers" },
+      { v: "audi", l: "Audi Q6 e-tron électrique — 4 passagers" },
     ],
     prestation: "Type de prestation",
     prestations: [
       { v: "transfert", l: "Transfert gare ou aéroport" },
-      { v: "groupe", l: "Transport de groupe" },
       { v: "mise-a-dispo", l: "Mise à disposition avec chauffeur" },
       { v: "longue-distance", l: "Longue distance" },
       { v: "autre", l: "Autre" },
     ],
-    groupeTitle: "Transport de groupe",
-    groupe: "Transport de groupe (jusqu'à 8 personnes)",
-    bagagesVol: "Bagages volumineux (valises, matériel, poussettes)",
+    groupeTitle: "Options",
     sieges: "Siège bébé ou rehausseur enfant",
     message: "Précisions (facultatif)",
     placeholder: "Numéro de vol ou de train, étapes, horaires de retour, besoins particuliers…",
@@ -65,21 +61,17 @@ const COPY = {
     vehicule: "Preferred vehicle",
     vehicules: [
       { v: "indifferent", l: "No preference (drivers decide)" },
-      { v: "bmw", l: "BMW iX1 fully electric — 5 seats" },
-      { v: "audi", l: "Audi Q6 e-tron electric — 5 seats" },
-      { v: "van", l: "Mercedes V-Class van — 8 seats" },
+      { v: "bmw", l: "BMW iX1 fully electric — 4 passengers" },
+      { v: "audi", l: "Audi Q6 e-tron electric — 4 passengers" },
     ],
     prestation: "Type of service",
     prestations: [
       { v: "transfert", l: "Station or airport transfer" },
-      { v: "groupe", l: "Group transport" },
       { v: "mise-a-dispo", l: "Chauffeur hire" },
       { v: "longue-distance", l: "Long distance" },
       { v: "autre", l: "Other" },
     ],
-    groupeTitle: "Group transport",
-    groupe: "Group transport (up to 8 people)",
-    bagagesVol: "Bulky luggage (suitcases, equipment, pushchairs)",
+    groupeTitle: "Options",
     sieges: "Baby or booster seat",
     message: "Additional details (optional)",
     placeholder: "Flight or train number, stops, return times, special requirements…",
@@ -113,7 +105,6 @@ export function QuoteForm({ prefill, formRef }: { prefill?: QuotePrefill; formRe
   const c = isEn ? COPY.en : COPY.fr;
   const submit = useServerFn(submitDevis);
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
-  const [groupe, setGroupe] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
   const presetPrestation = c.prestations.find((p) => p.v === prefill?.prestation)?.l ?? c.prestations[0].l;
 
@@ -139,13 +130,13 @@ export function QuoteForm({ prefill, formRef }: { prefill?: QuotePrefill; formRe
           date_souhaitee: g("date") || null,
           heure_souhaitee: g("heure") || null,
           aller_retour: !!fd.get("aller_retour"),
-          passagers: Math.min(8, Math.max(1, Math.round(num("passagers", 1)))),
-          bagages: Math.min(20, Math.round(num("bagages", 0))),
+          passagers: Math.min(4, Math.max(1, Math.round(num("passagers", 1)))),
+          bagages: Math.min(4, Math.round(num("bagages", 0))),
           vehicule: g("vehicule") || null,
           prestation: g("prestation") || null,
           transport_sanitaire: false,
           fauteuil_roulant: false,
-          transport_groupe: !!fd.get("groupe"),
+          transport_groupe: false,
           sieges_enfant: !!fd.get("sieges"),
           distance_km: prefill?.distanceKm ?? null,
           prix_estime: prefill?.prix ?? null,
@@ -156,7 +147,6 @@ export function QuoteForm({ prefill, formRef }: { prefill?: QuotePrefill; formRe
       setReference(res.reference);
       setState("ok");
       form.reset();
-      setGroupe(false);
     } catch {
       setState("error");
     }
@@ -261,14 +251,14 @@ export function QuoteForm({ prefill, formRef }: { prefill?: QuotePrefill; formRe
             name="passagers"
             type="number"
             min={1}
-            max={8}
-            defaultValue={prefill?.passagers ?? 1}
+            max={4}
+            defaultValue={Math.min(4, prefill?.passagers ?? 1)}
             key={`p-${prefill?.passagers ?? 1}`}
             className={inputCls}
           />
         </Field>
         <Field label={c.bagages} className={labelCls}>
-          <input name="bagages" type="number" min={0} max={20} defaultValue={0} className={inputCls} />
+          <input name="bagages" type="number" min={0} max={4} defaultValue={0} className={inputCls} />
         </Field>
         <Field label={c.vehicule} className={`${labelCls} sm:col-span-2`}>
           <select
@@ -290,8 +280,6 @@ export function QuoteForm({ prefill, formRef }: { prefill?: QuotePrefill; formRe
         <legend className="px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
           {c.groupeTitle}
         </legend>
-        <Check2 name="groupe" label={c.groupe} checked={groupe} onChange={setGroupe} />
-        {groupe && <Check2 name="bagages_volumineux" label={c.bagagesVol} />}
         <Check2 name="sieges" label={c.sieges} />
         <Check2
           name="aller_retour"
