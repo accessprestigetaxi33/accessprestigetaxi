@@ -101,13 +101,13 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
       teaser: "Citadelle de Brouage, halle aux vivres, clocher de Marennes et cité de l'huître.",
       history:
         "Brouage, place forte du XVIIᵉ siècle bâtie en pleine mer et patrie de Samuel de Champlain, se retrouva enclavée quand le marais s'envasa. Marennes, elle, a donné son nom à la seule huître française bénéficiant d'une IGP : la Marennes-Oléron affinée en claires.",
-      tips: "Nos deux chauffeurs desservent Marennes-Hiers-Brouage. Dépose au plus près du site, van jusqu'à 7 personnes pour les groupes, sièges bébé et rehausseurs enfants sur demande.",
+      tips: "Nos deux chauffeurs desservent Marennes-Hiers-Brouage. Dépose au plus près du site, jusqu'à 4 passagers en véhicule électrique, sièges bébé et rehausseurs enfants sur demande.",
     },
     en: {
       teaser: "Brouage citadel, the victuals hall, Marennes bell tower and the oyster centre.",
       history:
         "Brouage, a 17th-century fortress built in the open sea and birthplace of Samuel de Champlain, was stranded when the marsh silted up. Marennes gave its name to France's only PGI oyster: the Marennes-Oléron, finished in clay ponds.",
-      tips: "Our two drivers serve Marennes-Hiers-Brouage. Door-to-door drop-off, a van seating up to 7 for groups, baby and booster seats on request.",
+      tips: "Our two drivers serve Marennes-Hiers-Brouage. Door-to-door drop-off, up to 4 passengers in an electric vehicle, baby and booster seats on request.",
     },
     photos: [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/17219-Marennes-Hiers-Brouage-argile.jpg/1920px-17219-Marennes-Hiers-Brouage-argile.jpg",
@@ -130,13 +130,13 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
       teaser: "Boucle des marais de Brouage : 12 km plats entre claires, canaux et hérons.",
       history:
         "Brouage, place forte du XVIIᵉ siècle bâtie en pleine mer et patrie de Samuel de Champlain, se retrouva enclavée quand le marais s'envasa. Marennes, elle, a donné son nom à la seule huître française bénéficiant d'une IGP : la Marennes-Oléron affinée en claires.",
-      tips: "Nos deux chauffeurs desservent Marennes-Hiers-Brouage. Dépose au plus près du site, van jusqu'à 7 personnes pour les groupes, sièges bébé et rehausseurs enfants sur demande.",
+      tips: "Nos deux chauffeurs desservent Marennes-Hiers-Brouage. Dépose au plus près du site, jusqu'à 4 passagers en véhicule électrique, sièges bébé et rehausseurs enfants sur demande.",
     },
     en: {
       teaser: "The Brouage marsh loop: 12 flat kilometres between oyster ponds, canals and herons.",
       history:
         "Brouage, a 17th-century fortress built in the open sea and birthplace of Samuel de Champlain, was stranded when the marsh silted up. Marennes gave its name to France's only PGI oyster: the Marennes-Oléron, finished in clay ponds.",
-      tips: "Our two drivers serve Marennes-Hiers-Brouage. Door-to-door drop-off, a van seating up to 7 for groups, baby and booster seats on request.",
+      tips: "Our two drivers serve Marennes-Hiers-Brouage. Door-to-door drop-off, up to 4 passengers in an electric vehicle, baby and booster seats on request.",
     },
     photos: [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/17219-Marennes-Hiers-Brouage-argile.jpg/1920px-17219-Marennes-Hiers-Brouage-argile.jpg",
@@ -159,13 +159,13 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
       teaser: "Huîtres fines et spéciales de claire, éclade de moules, sur les cabanes du chenal.",
       history:
         "Brouage, place forte du XVIIᵉ siècle bâtie en pleine mer et patrie de Samuel de Champlain, se retrouva enclavée quand le marais s'envasa. Marennes, elle, a donné son nom à la seule huître française bénéficiant d'une IGP : la Marennes-Oléron affinée en claires.",
-      tips: "Nos deux chauffeurs desservent Marennes-Hiers-Brouage. Dépose au plus près du site, van jusqu'à 7 personnes pour les groupes, sièges bébé et rehausseurs enfants sur demande.",
+      tips: "Nos deux chauffeurs desservent Marennes-Hiers-Brouage. Dépose au plus près du site, jusqu'à 4 passagers en véhicule électrique, sièges bébé et rehausseurs enfants sur demande.",
     },
     en: {
       teaser: "Fines and spéciales de claire oysters, pine-needle mussels, in the channel-side huts.",
       history:
         "Brouage, a 17th-century fortress built in the open sea and birthplace of Samuel de Champlain, was stranded when the marsh silted up. Marennes gave its name to France's only PGI oyster: the Marennes-Oléron, finished in clay ponds.",
-      tips: "Our two drivers serve Marennes-Hiers-Brouage. Door-to-door drop-off, a van seating up to 7 for groups, baby and booster seats on request.",
+      tips: "Our two drivers serve Marennes-Hiers-Brouage. Door-to-door drop-off, up to 4 passengers in an electric vehicle, baby and booster seats on request.",
     },
     photos: [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/17219-Marennes-Hiers-Brouage-argile.jpg/1920px-17219-Marennes-Hiers-Brouage-argile.jpg",
@@ -188,13 +188,13 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
       teaser: "Hôtels 2 et 3 étoiles à Marennes, chambres d'hôtes dans les fermes du marais.",
       history:
         "Brouage, place forte du XVIIᵉ siècle bâtie en pleine mer et patrie de Samuel de Champlain, se retrouva enclavée quand le marais s'envasa. Marennes, elle, a donné son nom à la seule huître française bénéficiant d'une IGP : la Marennes-Oléron affinée en claires.",
-      tips: "Nos deux chauffeurs desservent Marennes-Hiers-Brouage. Dépose au plus près du site, van jusqu'à 7 personnes pour les groupes, sièges bébé et rehausseurs enfants sur demande.",
+      tips: "Nos deux chauffeurs desservent Marennes-Hiers-Brouage. Dépose au plus près du site, jusqu'à 4 passagers en véhicule électrique, sièges bébé et rehausseurs enfants sur demande.",
     },
     en: {
       teaser: "Two- and three-star hotels in Marennes, guesthouses in marsh farmhouses.",
       history:
         "Brouage, a 17th-century fortress built in the open sea and birthplace of Samuel de Champlain, was stranded when the marsh silted up. Marennes gave its name to France's only PGI oyster: the Marennes-Oléron, finished in clay ponds.",
-      tips: "Our two drivers serve Marennes-Hiers-Brouage. Door-to-door drop-off, a van seating up to 7 for groups, baby and booster seats on request.",
+      tips: "Our two drivers serve Marennes-Hiers-Brouage. Door-to-door drop-off, up to 4 passengers in an electric vehicle, baby and booster seats on request.",
     },
     photos: [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/17219-Marennes-Hiers-Brouage-argile.jpg/1920px-17219-Marennes-Hiers-Brouage-argile.jpg",
@@ -686,21 +686,21 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
     facts: [
       { fr: "Basés à Marennes, 5j/7 de 8h à 20h", en: "Based in Marennes, 5 days a week, 8am-8pm" },
       { fr: "Transport médical conventionné", en: "Approved medical transport" },
-      { fr: "Jusqu’à 7 passagers avec le van", en: "Up to 7 passengers in the van" },
+      { fr: "Jusqu’à 4 passagers, 100 % électrique", en: "Up to 4 passengers, fully electric" },
     ],
     fr: {
       teaser:
         "Alain et Patricia, vos deux chauffeurs de taxi basés à Marennes : gares, aéroports, rendez-vous médicaux, sorties et trajets longue distance au départ de Marennes-Hiers-Brouage.",
       history:
-        "Access Prestige Taxi est né à Marennes, au cœur du bassin de Marennes-Oléron. Notre entreprise est basée en Charente-Maritime, et c’est à Marennes-Hiers-Brouage que nous prenons nos clients en charge. Nos courses les plus fréquentes sont simples : une prise en charge à domicile pour prendre un train ou un avion, un rendez-vous médical, une visite de la citadelle de Brouage, une sortie au restaurant sans se soucier du retour. Patricia conduit une BMW iX1 100 % électrique, Alain une Audi Q6 e-tron et un van Mercedes Classe V qui accueille jusqu’à 7 personnes avec les bagages. Sièges enfant et siège bébé sont disponibles sur simple demande, et le transport sanitaire assis est conventionné.",
-      tips: "Réservez la veille pour les trains tôt le matin et les vols. Pour un groupe, une famille ou un vol avec bagages, demandez le van dès la réservation. Nous prenons nos clients en charge à Marennes-Hiers-Brouage et assurons aussi les longues distances.",
+        "Access Prestige Taxi est né à Marennes, au cœur du bassin de Marennes-Oléron. Notre entreprise est basée en Charente-Maritime, et c’est à Marennes-Hiers-Brouage que nous prenons nos clients en charge. Nos courses les plus fréquentes sont simples : une prise en charge à domicile pour prendre un train ou un avion, un rendez-vous médical, une visite de la citadelle de Brouage, une sortie au restaurant sans se soucier du retour. Patricia conduit une BMW iX1 100 % électrique, Alain une Audi Q6 e-tron 100 % électrique ; chacune accueille jusqu’à 4 passagers et 4 bagages. Sièges enfant et siège bébé sont disponibles sur simple demande, et le transport sanitaire assis est conventionné.",
+      tips: "Réservez la veille pour les trains tôt le matin et les vols. Pour un vol avec bagages, indiquez le nombre de valises dès la réservation (4 au maximum). Nous prenons nos clients en charge à Marennes-Hiers-Brouage et assurons aussi les longues distances.",
     },
     en: {
       teaser:
         "Alain and Patricia, your two taxi drivers based in Marennes: stations, airports, medical appointments, evenings out and long-distance rides from Marennes-Hiers-Brouage.",
       history:
-        "Access Prestige Taxi was born in Marennes, in the heart of the Marennes-Oléron basin. Our business is based in Charente-Maritime, and we pick our clients up in Marennes-Hiers-Brouage. Our most frequent rides are simple ones: a door-to-door pick-up for a train or a flight, a medical appointment, a visit to the Brouage citadel, dinner out without worrying about the drive home. Patricia drives a fully electric BMW iX1, Alain an Audi Q6 e-tron and a Mercedes V-Class van seating up to 7 people with luggage. Child and baby seats are available on request, and seated medical transport is state-approved.",
-      tips: "Book the day before for early trains and flights. For a group, a family or a flight with luggage, ask for the van when booking. We pick our clients up in Marennes-Hiers-Brouage and also handle long-distance journeys.",
+        "Access Prestige Taxi was born in Marennes, in the heart of the Marennes-Oléron basin. Our business is based in Charente-Maritime, and we pick our clients up in Marennes-Hiers-Brouage. Our most frequent rides are simple ones: a door-to-door pick-up for a train or a flight, a medical appointment, a visit to the Brouage citadel, dinner out without worrying about the drive home. Patricia drives a fully electric BMW iX1, Alain a fully electric Audi Q6 e-tron; each carries up to 4 passengers and 4 bags. Child and baby seats are available on request, and seated medical transport is state-approved.",
+      tips: "Book the day before for early trains and flights. For a flight with luggage, give the number of suitcases when booking (4 maximum). We pick our clients up in Marennes-Hiers-Brouage and also handle long-distance journeys.",
     },
     photos: [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Marennes-17_Clocher_-porche_2013.jpg/1280px-Marennes-17_Clocher_-porche_2013.jpg",
@@ -750,20 +750,20 @@ export const GUIDE_ENTRIES: GuideEntry[] = [
     facts: [
       { fr: "Sur réservation, 5j/7 de 8h à 20h", en: "By appointment, 5 days a week, 8am-8pm" },
       { fr: "Transport médical conventionné", en: "Approved medical transport" },
-      { fr: "Jusqu’à 7 passagers avec le van", en: "Up to 7 passengers in the van" },
+      { fr: "Jusqu’à 4 passagers, 100 % électrique", en: "Up to 4 passengers, fully electric" },
     ],
     fr: {
       teaser:
         "Un rendez-vous médical, un train ou une sortie depuis Ciré-d'Aunis ? Alain et Patricia viennent vous chercher à domicile, sur réservation.",
       history:
-        "Ciré-d'Aunis est un village de l'Aunis traversé par le canal de Charras. Sans transport en commun pratique pour chaque trajet, un taxi sur réservation simplifie le quotidien : rendez-vous médicaux, examens, départ en train, retour de l'hôpital ou sortie en famille. Patricia conduit une BMW iX1 100 % électrique, Alain une Audi Q6 e-tron et un van Mercedes Classe V jusqu'à 7 passagers. Sièges enfant et siège bébé sont disponibles sur simple demande, et le transport sanitaire assis est conventionné.",
+        "Ciré-d'Aunis est un village de l'Aunis traversé par le canal de Charras. Sans transport en commun pratique pour chaque trajet, un taxi sur réservation simplifie le quotidien : rendez-vous médicaux, examens, départ en train, retour de l'hôpital ou sortie en famille. Patricia conduit une BMW iX1 100 % électrique, Alain une Audi Q6 e-tron 100 % électrique, jusqu'à 4 passagers. Sièges enfant et siège bébé sont disponibles sur simple demande, et le transport sanitaire assis est conventionné.",
       tips: "Réservez la veille pour un train tôt le matin ou un rendez-vous médical. Le prix estimé vous est annoncé avant le départ ; seul le compteur fait foi en fin de course.",
     },
     en: {
       teaser:
         "A medical appointment, a train or an outing from Ciré-d'Aunis? Alain and Patricia pick you up at home, by appointment.",
       history:
-        "Ciré-d'Aunis is a village in the Aunis area, crossed by the Charras canal. Without convenient public transport for every trip, a pre-booked taxi makes daily life easier: medical appointments, tests, catching a train, coming home from hospital or a family outing. Patricia drives a fully electric BMW iX1, Alain an Audi Q6 e-tron and a Mercedes V-Class van for up to 7 passengers. Child and baby seats are available on request, and seated medical transport is state-approved.",
+        "Ciré-d'Aunis is a village in the Aunis area, crossed by the Charras canal. Without convenient public transport for every trip, a pre-booked taxi makes daily life easier: medical appointments, tests, catching a train, coming home from hospital or a family outing. Patricia drives a fully electric BMW iX1, Alain a fully electric Audi Q6 e-tron, up to 4 passengers. Child and baby seats are available on request, and seated medical transport is state-approved.",
       tips: "Book the day before for an early train or a medical appointment. The estimated fare is given before departure; only the meter is binding at the end of the ride.",
     },
     photos: [
