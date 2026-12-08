@@ -47,22 +47,24 @@ export const Route = createFileRoute("/faq")({
 type Qa = { q: string; a: string };
 type Group = { title: string; items: Qa[] };
 
-const COPY: Record<"fr" | "en", {
-  eyebrow: string;
-  h1: string;
-  lead: string;
-  groups: Group[];
-  ctaT: string;
-  ctaP: string;
-  book: string;
-  call: string;
-  more: string;
-}> = {
+const COPY: Record<
+  "fr" | "en",
+  {
+    eyebrow: string;
+    h1: string;
+    lead: string;
+    groups: Group[];
+    ctaT: string;
+    ctaP: string;
+    book: string;
+    call: string;
+    more: string;
+  }
+> = {
   fr: {
     eyebrow: "Questions fréquentes",
     h1: "FAQ taxi Marennes-Hiers-Brouage & Ciré-d'Aunis",
-    lead:
-      "Tarifs, compteur, réservation et paiement : les réponses d'Alain et Patricia, vos chauffeurs à Marennes-Hiers-Brouage et Ciré-d'Aunis.",
+    lead: "Tarifs, compteur, réservation et paiement : les réponses d'Alain et Patricia, vos chauffeurs à Marennes-Hiers-Brouage et Ciré-d'Aunis.",
     ctaT: "Une question sans réponse ?",
     ctaP: "Appelez-nous ou réservez en ligne en moins d'une minute, 24h/24.",
     book: "Réserver ma course",
@@ -137,11 +139,11 @@ const COPY: Record<"fr" | "en", {
           },
           {
             q: "Combien de temps à l'avance faut-il réserver ?",
-            a: "Une course locale peut souvent être prise en charge le jour même. Pour un train, un avion, un rendez-vous médical ou un transport de groupe, réservez si possible 24 à 48 h à l'avance.",
+            a: "Une course locale peut souvent être prise en charge le jour même. Pour un train, un avion, ou un rendez-vous médical, réservez si possible 24 à 48 h à l'avance.",
           },
           {
             q: "Combien de passagers pouvez-vous transporter ?",
-            a: "Jusqu'à 4 passagers dans la BMW iX1 ou l'Audi Q6 e-tron 100 % électriques, et jusqu'à 7 passagers dans le van Mercedes Classe V pour les groupes et les gros bagages.",
+            a: "Jusqu'à 4 passagers et 4 bagages, dans la BMW iX1 ou l'Audi Q6 e-tron 100 % électriques.",
           },
           {
             q: "Puis-je annuler ma réservation ?",
@@ -154,8 +156,7 @@ const COPY: Record<"fr" | "en", {
   en: {
     eyebrow: "Frequently asked questions",
     h1: "Taxi FAQ — Marennes-Hiers-Brouage & Ciré-d'Aunis",
-    lead:
-      "Fares, the meter, booking and payment: answers from Alain and Patricia, your drivers in Marennes-Hiers-Brouage and Ciré-d'Aunis.",
+    lead: "Fares, the meter, booking and payment: answers from Alain and Patricia, your drivers in Marennes-Hiers-Brouage and Ciré-d'Aunis.",
     ctaT: "Still have a question?",
     ctaP: "Call us or book online in under a minute, 24/7.",
     book: "Book my ride",
@@ -230,11 +231,11 @@ const COPY: Record<"fr" | "en", {
           },
           {
             q: "How far in advance should I book?",
-            a: "A local ride can often be covered the same day. For a train, a flight, a medical appointment or group transport, book 24 to 48 hours ahead when possible.",
+            a: "A local ride can often be covered the same day. For a train, a flight, or a medical appointment, book 24 to 48 hours ahead when possible.",
           },
           {
             q: "How many passengers can you carry?",
-            a: "Up to 4 passengers in the fully electric BMW iX1 or Audi Q6 e-tron, and up to 7 passengers in the Mercedes V-Class van for groups and bulky luggage.",
+            a: "Up to 4 passengers and 4 bags, in the fully electric BMW iX1 or Audi Q6 e-tron.",
           },
           {
             q: "Can I cancel my booking?",
@@ -290,7 +291,9 @@ function FaqPage() {
       <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
         <HelpCircle className="h-3.5 w-3.5 text-primary" /> {c.eyebrow}
       </span>
-      <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl md:text-[2.75rem] md:leading-tight">{c.h1}</h1>
+      <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl md:text-[2.75rem] md:leading-tight">
+        {c.h1}
+      </h1>
       <p className="mt-4 text-base leading-relaxed text-muted-foreground">{c.lead}</p>
 
       {c.groups.map((g) => (
@@ -342,7 +345,10 @@ function FaqPage() {
         <ul className="mt-4 space-y-2">
           {RELATED.map((r) => (
             <li key={r.to}>
-              <Link to={r.to} className="text-sm font-semibold text-primary underline underline-offset-4 hover:opacity-90">
+              <Link
+                to={r.to}
+                className="text-sm font-semibold text-primary underline underline-offset-4 hover:opacity-90"
+              >
                 {isEn ? r.en : r.fr}
               </Link>
             </li>
